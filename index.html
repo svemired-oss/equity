@@ -432,6 +432,43 @@
       .contact-inner { grid-template-columns: 1fr; }
       .footer-bar { padding: 20px; }
     }
+
+    /* anchor offset so the fixed nav doesn't cover section headings on jump */
+    section, #contact { scroll-margin-top: 72px; }
+
+    /* ── SCORECARD FOOTNOTE / SPIN-ADJUST ── */
+    .table-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .sc-footnote {
+      font-size: 12px; color: var(--muted2); line-height: 1.6;
+      margin-top: 16px; max-width: 780px;
+      padding-left: 14px; border-left: 2px solid var(--gold-dim);
+    }
+    .sc-footnote b { color: var(--text); font-weight: 500; }
+    .spin-badge {
+      font-family: var(--mono); font-size: 9px; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--gold);
+      border: 1px solid var(--gold-dim); border-radius: 2px;
+      padding: 1px 5px; margin-top: 5px; display: inline-block;
+    }
+    .live-sub { font-size: 9px; color: var(--muted); font-family: var(--mono); display:block; margin-top:3px; }
+    .link-stack { display:inline-flex; flex-direction:column; gap:5px; align-items:flex-end; }
+    .dl-link.report:hover { color: var(--green); }
+
+    /* ── CREDENTIALS ── */
+    .creds-grid { display:grid; grid-template-columns: 1.5fr 1fr; gap:16px; margin-bottom:20px; }
+    .cred-card { background: var(--bg1); border:1px solid var(--border); border-radius:3px; padding:26px; }
+    .cred-school { font-size:14px; color:var(--text); font-weight:500; margin-bottom:8px; }
+    .cred-degree { font-family:var(--serif); font-style:italic; font-size:21px; color:var(--gold); line-height:1.15; margin-bottom:8px; }
+    .cred-meta { font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.04em; }
+    .cred-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+    .cred-tags span { font-size:11px; color:var(--muted2); border:1px solid var(--border2); border-radius:2px; padding:4px 9px; }
+    .cred-certs { display:flex; flex-wrap:wrap; gap:8px; }
+    .cred-cert {
+      font-family:var(--mono); font-size:10px; letter-spacing:0.04em;
+      color:var(--muted2); background:var(--bg2);
+      border:1px solid var(--border); border-radius:2px; padding:7px 11px;
+    }
+    @media (max-width: 768px) { .creds-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -443,6 +480,7 @@
     <li><a href="#scorecard">Track Record</a></li>
     <li><a href="#models">Models</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#credentials">Credentials</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a class="nav-resume" href="https://svemired-oss.github.io/equity/Sravan_Vemireddy_Equity_Research_Resume.pdf" target="_blank">Resume ↓</a></li>
   </ul>
@@ -450,9 +488,9 @@
 
 <!-- HERO -->
 <div id="hero">
-  <div class="hero-eyebrow">Equity Research · Private Equity · Corporate Finance</div>
+  <div class="hero-eyebrow">Equity Research · Buy-Side Investing · Industrials &amp; Materials</div>
   <h1 class="hero-name">Sravan Vemireddy</h1>
-  <p class="hero-tagline">Operator-turned-analyst. Seven years building businesses. Three years covering public equities at the Mayer Fund.</p>
+  <p class="hero-tagline">Operator-turned-analyst. Seven years building and running businesses — now covering Industrials &amp; Materials on the buy side at Maryland's $9.8M Mayer Fund.</p>
 
   <div class="hero-stats">
     <div class="hero-stat">
@@ -504,6 +542,7 @@
     </div>
   </div>
 
+  <div class="table-scroll">
   <table class="pitch-table">
     <thead>
       <tr>
@@ -521,6 +560,10 @@
       <!-- filled by JS -->
     </tbody>
   </table>
+  </div>
+  <p class="sc-footnote">
+    <b>† FedEx is spin-adjusted.</b> FedEx completed the spin-off of FedEx Freight (NYSE:&nbsp;FDXF) on Jun&nbsp;1,&nbsp;2026 — one FDXF share for every two FDX shares held. The FDX row is tracked on a like-for-like total-return basis: live value&nbsp;=&nbsp;FDX&nbsp;+&nbsp;0.5&nbsp;×&nbsp;FDXF, measured against the pre-spin pitch price. Prices via Finnhub; SELL P&amp;L inverts (a SELL profits when the price falls).
+  </p>
 
   <div class="alpha-display">
     <div class="alpha-card">
@@ -597,6 +640,22 @@
 
     <div class="exp-item">
       <div class="exp-meta">
+        <div class="exp-period">Apr 2025 — Present</div>
+        <div class="exp-org">UMD · Smith School<br>Corporate Finance<br>60+ MBA students</div>
+      </div>
+      <div>
+        <div class="exp-role">Graduate Teaching Assistant — Corporate Finance</div>
+        <ul class="exp-bullets">
+          <li>Lead weekly recitations and office hours on valuation, M&amp;A, and corporate finance for 60+ MBAs; lifted average grades ~15% with targeted quantitative feedback.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Valuation</span><span class="exp-tag">M&amp;A</span><span class="exp-tag">Teaching</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
         <div class="exp-period">Nov 2018 — Jul 2024</div>
         <div class="exp-org">Rohini Infratech<br>Hyderabad, India<br>50+ workforce</div>
       </div>
@@ -650,21 +709,55 @@
   </div>
 </section>
 
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="section-label">Education &amp; Credentials</div>
+  <h2 class="section-title">Trained for the seat.</h2>
+  <p class="section-sub">MBA finance foundation, hands-on buy-side coverage, and the certifications the desk expects.</p>
+
+  <div class="creds-grid">
+    <div class="cred-card">
+      <div class="cred-school">University of Maryland — Robert H. Smith School of Business</div>
+      <div class="cred-degree">MBA, Finance · GPA 3.7 / 4.0</div>
+      <div class="cred-meta">Aug 2024 — May 2026 · College Park, MD</div>
+      <div class="cred-tags">
+        <span>Smith Fellowship — merit, top 10%</span>
+        <span>Winner — MBA Strategy Case Competition (25+ teams)</span>
+      </div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-school">Anurag University</div>
+      <div class="cred-degree">B.Tech, Mechanical Engineering</div>
+      <div class="cred-meta">Aug 2012 — May 2016 · Hyderabad, India</div>
+    </div>
+  </div>
+
+  <div class="cred-certs">
+    <span class="cred-cert">Bloomberg Market Concepts (BMC)</span>
+    <span class="cred-cert">Lean Six Sigma</span>
+    <span class="cred-cert">Bloomberg Terminal</span>
+    <span class="cred-cert">Capital IQ</span>
+    <span class="cred-cert">Python · pandas</span>
+    <span class="cred-cert">SQL</span>
+    <span class="cred-cert">Advanced Excel</span>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <div id="contact">
   <div class="contact-inner">
     <div>
-      <h2 class="contact-heading">Open to full-time roles starting Summer 2026.</h2>
-      <p class="contact-sub">Equity research, private equity, corporate finance. Happy to walk through any model on a call — or answer the obvious question: why I moved from operator to investor.</p>
+      <h2 class="contact-heading">Open to equity research &amp; investment analyst roles — full-time from Summer 2026.</h2>
+      <p class="contact-sub">Equity research, asset management, buy-side investing. Happy to walk through any model on a call — or answer the obvious question: why I moved from operator to investor.</p>
       <div class="contact-ctas">
-        <a class="btn-primary" href="/cdn-cgi/l/email-protection#eb989d8e8682998e8fab9e868fc58e8f9ed4989e89818e889fd6a2859f8e999d828e9cced9dbc6ced9dbb8998a9d8a85ced9dbbd8e8682998e8f8f92">Email me →</a>
+        <a class="btn-primary" href="mailto:svemired@umd.edu?subject=Equity%20Research%20Opportunity">Email me →</a>
         <a class="btn-secondary" href="https://www.linkedin.com/in/sravanvemireddy/" target="_blank">LinkedIn</a>
       </div>
     </div>
     <div class="contact-links">
       <div class="contact-link-item">
         <span class="cl-label">Email</span>
-        <a class="cl-val" href="/cdn-cgi/l/email-protection#1e6d687b73776c7b7a5e6b737a307b7a6b216d6b7c747b7d6a2357706a7b6c68777b693b2c2e333b2c2e4d6c7f687f703b2c2e487b73776c7b7a7a67"><span class="__cf_email__" data-cfemail="65161300080c170001251008014b000110">[email&#160;protected]</span></a>
+        <a class="cl-val" href="mailto:svemired@umd.edu">svemired@umd.edu</a>
       </div>
       <div class="contact-link-item">
         <span class="cl-label">Phone</span>
@@ -686,7 +779,7 @@
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const LOGO_PATHS = {
   GD:  'logos/gd.png',
   FDX: 'logos/fdx.png',
@@ -719,6 +812,7 @@ const PITCHES = [
     valuation: 388.20,
     desc: 'Bottom-up FCFE across Aerospace, Marine, Combat, Technologies with segment-level drivers and scenario sensitivity.',
     modelUrl: 'https://svemired-oss.github.io/equity/GD V4.xlsx',
+    reportUrl: null,
   },
   {
     ticker: 'FDX',
@@ -727,10 +821,12 @@ const PITCHES = [
     thesis: 'BUY',
     date: 'Oct 9, 2025',
     pitchPrice: 251.08,
-    target: 333.03,
-    valuation: 302.75,
-    desc: 'BUY supported by package-volume assumptions, revenue-per-package analysis, operating-cost drivers, and full DCF.',
+    target: 289.88,
+    valuation: 272.05,
+    desc: 'BUY on package-volume normalization, revenue-per-package, and cost-out — full DCF. Position spin-adjusted for the Jun 2026 FedEx Freight (FDXF) separation.',
     modelUrl: 'https://svemired-oss.github.io/equity/FedEx final.xlsx',
+    reportUrl: null,
+    spinoff: { ticker: 'FDXF', ratio: 0.5, exDate: 'Jun 1, 2026' },
   },
   {
     ticker: 'NEM',
@@ -743,6 +839,7 @@ const PITCHES = [
     valuation: 108.42,
     desc: 'Commodity-linked valuation with mining-specific operating assumptions, commodity sensitivity, and full valuation framework.',
     modelUrl: 'https://svemired-oss.github.io/equity/Newmont mining NV.xlsx',
+    reportUrl: null,
   },
   {
     ticker: 'ECL',
@@ -755,6 +852,7 @@ const PITCHES = [
     valuation: 135.23,
     desc: 'Contrarian SELL — DCF and comps suggested ~50% downside at pitch date. A well-argued SELL is where investment judgment shows.',
     modelUrl: 'https://svemired-oss.github.io/equity/ecolab dcf final.xlsx',
+    reportUrl: null,
   },
 ];
 
@@ -815,6 +913,29 @@ function pnlText(pct, isSell) {
   return `${sign}${fmt(adj)}%`;
 }
 
+// Every ticker we need a live quote for, including spin-off children.
+function allTickers() {
+  const s = new Set();
+  PITCHES.forEach(p => { s.add(p.ticker); if (p.spinoff) s.add(p.spinoff.ticker); });
+  return [...s];
+}
+
+// Effective live value of a position, spin-adjusted where a corporate action applies.
+// For FedEx: value = FDX + ratio × FDXF (ratio 0.5 = 1 FDXF per 2 FDX).
+function effectiveLive(p, prices) {
+  const baseEntry = prices[p.ticker];
+  if (!baseEntry) return null;
+  const base = baseEntry.price;
+  if (p.spinoff) {
+    const spinEntry = prices[p.spinoff.ticker];
+    if (spinEntry && spinEntry.price > 0) {
+      return { price: base + p.spinoff.ratio * spinEntry.price, isMarketOpen: baseEntry.isMarketOpen, base, spin: spinEntry.price, spinPending: false };
+    }
+    return { price: base, isMarketOpen: baseEntry.isMarketOpen, base, spin: null, spinPending: true };
+  }
+  return { price: base, isMarketOpen: baseEntry.isMarketOpen };
+}
+
 function renderTable(prices) {
   const tbody = document.getElementById('pitch-table-body');
   let hits = 0;
@@ -822,9 +943,9 @@ function renderTable(prices) {
   let counted = 0;
 
   tbody.innerHTML = PITCHES.map(p => {
-    const entry = prices[p.ticker] || null;
-    const live = entry ? entry.price : null;
-    const isMarketOpen = entry ? entry.isMarketOpen : false;
+    const eff = effectiveLive(p, prices);
+    const live = eff ? eff.price : null;
+    const isMarketOpen = eff ? eff.isMarketOpen : false;
     const isSell = p.thesis === 'SELL';
     const tagClass = isSell ? 'tag-sell' : 'tag-buy';
 
@@ -841,7 +962,13 @@ function renderTable(prices) {
 
       const liveClass = live >= p.pitchPrice ? (isSell ? 'delta-neg' : 'delta-pos') : (isSell ? 'delta-pos' : 'delta-neg');
       const priceLabel = isMarketOpen ? '' : '<br><span style="font-size:9px;color:var(--muted);font-family:var(--mono)">LAST CLOSE</span>';
-      liveTd = `<span class="price-val ${liveClass}">$${fmt(live)}${priceLabel}</span>`;
+      let sub = '';
+      if (p.spinoff) {
+        sub = eff.spinPending
+          ? '<span class="live-sub">+ FDXF (feed pending)</span>'
+          : `<span class="live-sub">FDX $${fmt(eff.base)} + ½·FDXF $${fmt(eff.spin)}</span>`;
+      }
+      liveTd = `<span class="price-val ${liveClass}">$${fmt(live)}${priceLabel}</span>${sub}`;
 
       const dClass = pnlClass(rawPct, isSell);
       deltaTd = `<span class="${dClass}">${pnlText(rawPct, isSell)}</span>`;
@@ -854,6 +981,7 @@ function renderTable(prices) {
           <div>
             <div class="ticker-name">${p.company}</div>
             <div class="ticker-sub">${p.ticker} · ${p.date}</div>
+            ${p.spinoff ? '<div class="spin-badge">SPIN-ADJ †</div>' : ''}
           </div>
         </div>
       </td>
@@ -863,7 +991,7 @@ function renderTable(prices) {
       <td class="right"><span class="price-val" style="color:var(--gold)">$${fmt(p.target)}</span></td>
       <td class="right">${liveTd}</td>
       <td class="right">${deltaTd}</td>
-      <td class="right"><a class="dl-link" href="${p.modelUrl}" target="_blank">↓ .xlsx</a></td>
+      <td class="right"><div class="link-stack"><a class="dl-link" href="${p.modelUrl}" target="_blank">↓ .xlsx</a>${p.reportUrl ? `<a class="dl-link report" href="${p.reportUrl}" target="_blank">↓ note</a>` : ''}</div></td>
     </tr>`;
   }).join('');
 
@@ -884,8 +1012,8 @@ function renderTable(prices) {
 function renderModels(prices) {
   const grid = document.getElementById('models-grid');
   grid.innerHTML = PITCHES.map(p => {
-    const entry = prices[p.ticker] || null;
-    const live = entry ? entry.price : null;
+    const eff = effectiveLive(p, prices);
+    const live = eff ? eff.price : null;
     const isSell = p.thesis === 'SELL';
     const tagClass = isSell ? 'tag-sell' : 'tag-buy';
 
@@ -927,20 +1055,23 @@ function renderModels(prices) {
           <div class="mp-val" style="color:var(--gold)">$${fmt(p.valuation)}</div>
         </div>
         <div class="mp-item">
-          <div class="mp-label">Live</div>
+          <div class="mp-label">Live${p.spinoff ? '<span style="color:var(--gold-dim)"> †</span>' : ''}</div>
           <div class="${liveClass}">${liveStr}</div>
         </div>
       </div>
       <div class="model-footer">
         <span class="${pnlClass2}">${pnlStr}</span>
-        <a class="dl-link" href="${p.modelUrl}" target="_blank">Download model ↓</a>
+        <div style="display:flex;gap:16px;align-items:center">
+          ${p.reportUrl ? `<a class="dl-link report" href="${p.reportUrl}" target="_blank">Report ↓</a>` : ''}
+          <a class="dl-link" href="${p.modelUrl}" target="_blank">Model ↓</a>
+        </div>
       </div>
     </div>`;
   }).join('');
 }
 
 async function loadAll() {
-  await Promise.all(PITCHES.map(p => fetchPrice(p.ticker)));
+  await Promise.all(allTickers().map(fetchPrice));
   renderTable(livePrices);
   renderModels(livePrices);
   const now = new Date();
