@@ -7,13 +7,63 @@ const pitches = json('data/pitches.json').pitches;
 const html = read('index.html');
 const t = text(html);
 
-test('AT1.1: name, header, story line, three proof points, resume, LinkedIn and email', () => {
+test('AT1.1, AT7.1: first screen has the name, the headline, the story line, three proof points, resume, LinkedIn and email', () => {
   const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="work"'));
   const h = text(hero);
-  assert.ok(h.includes(facts.name)); assert.ok(h.includes(facts.header)); assert.ok(h.includes(facts.oneLine));
+  assert.ok(h.includes(facts.name)); assert.ok(h.includes(facts.subline)); assert.ok(h.includes(facts.oneLine));
+  assert.ok(new RegExp('<h1[^>]*>' + facts.headline.replace(/[.]/g, '\\.') + '</h1>').test(hero), 'the headline says what he does');
+  assert.strictEqual((html.match(/<h1/g) || []).length, 1, 'one main headline');
   assert.strictEqual((hero.match(/<li>/g) || []).length, 3);
-  for (const s of ['3 of 3', 'Nearly 6 years', '1 small exit']) assert.ok(h.includes(s), s);
   assert.ok(hero.includes(facts.resume) && hero.includes(facts.linkedin) && hero.includes('mailto:' + facts.email));
+  assert.ok(h.includes(facts.availability));
+});
+
+test('AT7.2: each proof point is a link to the section that holds its evidence, worded as in facts.json', () => {
+  const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="work"'));
+  assert.strictEqual(facts.proof.length, 3);
+  for (const p of facts.proof) {
+    assert.ok(hero.includes(`<a href="${p.href}"><b>${p.figure}</b><span>${p.text}</span>`), p.figure);
+    assert.ok(html.includes(`id="${p.href.slice(1)}"`), p.href + ' exists on the page');
+  }
+  // The figures on the proof points appear again in the evidence they point to.
+  const skill = text(read('projects/equity-research.html'));
+  assert.ok(skill.includes('78') && skill.includes('19 companies'));
+  assert.ok(t.includes('78 logged live runs') && t.includes('19 companies'));
+});
+
+test('AT7.3: one filled button on the first screen; LinkedIn and email are plain links', () => {
+  const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="work"'));
+  assert.strictEqual((hero.match(/class="btn[ "]/g) || []).length, 1);
+  assert.ok(/class="btn primary" href="[^"]+\.pdf">Resume <em>PDF · \d+ KB<\/em>/.test(hero));
+  assert.strictEqual((hero.match(/class="quiet"/g) || []).length, 2);
+  assert.ok(/\.quiet \{[^}]*min-height: 44px/.test(read('assets/site.css')));
+});
+
+test('AT7.4, AT7.8, AT7.10: the workbook picture is real, sized, eager and light; the first screen is under 300 KB with no web font or animation', () => {
+  const fs = require('node:fs'); const path = require('node:path');
+  const size = (p) => fs.statSync(path.join(__dirname, '..', p)).size;
+  const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('id="work"'));
+  const img = hero.match(/<a class="artefact" href="projects\/equity-research\.html">\s*<img ([^>]+)>/);
+  assert.ok(img, 'picture links to the case study');
+  assert.ok(/src="assets\/skill-cover-hero\.png"/.test(img[1]) && /width="\d+"/.test(img[1]) && /height="\d+"/.test(img[1]) && /alt="[^"]{20,}"/.test(img[1]));
+  assert.ok(!/loading="lazy"/.test(hero), 'nothing on the first screen is lazy-loaded');
+  assert.ok(size('assets/skill-cover-hero.png') < 80 * 1024);
+  const first = ['index.html', 'assets/site.css', 'assets/site.js', 'assets/photo-small.jpg', 'assets/skill-cover-hero.png', 'assets/favicon.svg'];
+  const total = first.reduce((n, p) => n + size(p), 0);
+  assert.ok(total < 300 * 1024, 'first screen files are ' + total + ' bytes');
+  const css = read('assets/site.css');
+  assert.ok(!/@font-face|fonts\.googleapis|@keyframes|animation:/.test(css + html), 'no web font and no animation');
+  assert.ok(!/<script[^>]*>[^<]*document\.write/.test(html));
+});
+
+test('AT7.7: home section headings state a finding, not a bare label', () => {
+  const heads = [...html.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map((m) => m[1]);
+  assert.strictEqual(heads.length, 6);
+  for (const h of heads) {
+    assert.ok(h.split(' ').length >= 5, 'too short to say anything: ' + h);
+    assert.ok(!/^(Projects|Work|Experience|Background|Contact|About|Get in touch)\b/i.test(h), h);
+    assert.ok(!/\b(ahead|behind)\b/i.test(h), 'ahead or behind must come from live prices: ' + h);
+  }
 });
 
 test('AT1.2: sections in order: skill, founder record, calls, weather, background, contact', () => {

@@ -2,11 +2,33 @@
   "_note": "One set of facts for the site, the resume and LinkedIn. Source: POSITIONING.md section 8 (final v4, 2026-12-11), confirmed by the owner. Change a fact here first, then on the pages; the tests compare them.",
   "name": "Sravan Vemireddy",
   "header": "Finance analyst who builds with AI. Former founder. MBA, UMD Smith.",
+  "headline": "Finance analyst who builds with AI.",
+  "subline": "Former founder · MBA 2026, University of Maryland Smith",
   "oneLine": "I ran two small businesses and owned their numbers; now I build financial models and the AI tools that build and check them.",
   "linkedin": "https://www.linkedin.com/in/sravanvemireddy/",
   "email": "svemired@umd.edu",
   "resume": "Sravan_Vemireddy_Resume.pdf",
-  "availability": "Open to full-time roles",
+  "availability": "Open to financial analyst, strategic finance and corporate development roles",
+  "proof": [
+    {
+      "figure": "3 of 3",
+      "text": "buy pitches funded by a student-managed fund's investment committee",
+      "href": "#calls",
+      "more": "See the four calls"
+    },
+    {
+      "figure": "78 logged runs",
+      "text": "of my open-source AI valuation skill, across 19 companies",
+      "href": "#work",
+      "more": "See how it is tested"
+    },
+    {
+      "figure": "Nearly 6 years",
+      "text": "running my own firm, plus one small exit. Sizes and endings stated",
+      "href": "#founder",
+      "more": "See the founder record"
+    }
+  ],
   "roles": [
     {
       "org": "Mayer Fund",
