@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI equity analyst you can audit | Sravan Vemireddy</title>
+<meta name="description" content="Case study: an open-source Claude skill that builds an editable Excel DCF model from SEC filings, tested over 78 logged live runs on 19 companies.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sravan Vemireddy">
+<meta property="og:title" content="An AI equity analyst you can audit | Sravan Vemireddy">
+<meta property="og:description" content="Case study: an open-source Claude skill that builds an editable Excel DCF model from SEC filings, tested over 78 logged live runs on 19 companies.">
+<meta property="og:url" content="https://svemired-oss.github.io/equity/projects/equity-research.html">
+<meta property="og:image" content="https://svemired-oss.github.io/equity/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Sravan Vemireddy: finance models, an AI equity research skill, investment calls and a weather study.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Sravan Vemireddy</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">AI skill</a>
+      <a href="../index.html#calls">Investment calls</a>
+      <a href="../index.html#weather">Weather study</a>
+      <a href="../index.html#founder">Founder record</a>
+      <a href="../index.html#background">Background</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<p class="crumb"><a href="../index.html#work"><span aria-hidden="true">← </span>Home</a></p>
+<section style="padding-top:8px" aria-labelledby="t">
+  <p class="eyebrow">Open-source Claude skill · Version 1.18 · December 2026</p>
+  <h1 id="t">An AI equity analyst you can audit</h1>
+  <p class="lede" style="margin-top:12px">A Claude skill that turns a ticker into an editable Excel valuation model for a U.S. non-financial company, using live SEC filings. I designed the method, wrote the rules and ran the tests.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/svemired-oss/equity-research">View the repository</a>
+    <a class="btn" href="#try">Try it</a>
+  </div>
+  <figure>
+    <img src="../assets/skill-workbook-tour.gif" width="1100" height="700" loading="lazy" alt="Animated tour of a finished Home Depot workbook: Cover, Revenue Model, Income Statement, Balance Sheet, Derived Cash Flow and Sources sheets.">
+    <figcaption>A finished Home Depot workbook from a live run.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="s1">
+  <h2 id="s1">The problem</h2>
+  <p>Getting an AI to produce a DCF is easy. Getting one you can trust is the work. A model typed out by a chatbot can hide numbers inside formulas, lose the link between statements, and give a different answer every time you ask. I wanted the structure of a hand-built analyst model, with every input traceable and the same answer on a second run.</p>
+</section>
+
+<section aria-labelledby="s2">
+  <h2 id="s2">What it builds</h2>
+  <p>One Excel workbook in the company's own colours with twelve sheets: Cover, DCF, Ke, Revenue Model, Income Statement, Balance Sheet, Changes in Equity, Derived Cash Flow, Reported Cash Flow, Schedules, Beta Data and Sources. It contains a segment revenue build, three linked statements, a CAPM cost of equity from three betas, a free cash flow to equity DCF, a value range and a rating. A finished workbook has about 2,000 live formulas and no numbers hidden inside them. A checker report comes with it.</p>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3">How it works</h2>
+  <p><b>Claude decides, code calculates, the checker blocks.</b> Claude never types into the workbook. It writes one model file holding every forecast call, each with a written reason and a cited source. Scripts do the rest.</p>
+  <ol class="steps">
+    <li><b>Get the data.</b> Filings, XBRL facts, prices, the Treasury yield and peer betas.</li>
+    <li><b>Draft.</b> Five years of history are copied from the filings, never retyped, so every run starts in the same place.</li>
+    <li><b>Revenue build.</b> Claude projects each reportable segment from its drivers, with reasons and sources.</li>
+    <li><b>Everything else.</b> Margins, capex, working capital, debt, buybacks, cost of equity, terminal value.</li>
+    <li><b>Check.</b> The workbook is built, recalculated and checked. A model whose statements do not tie is blocked, not delivered.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="s4">
+  <h2 id="s4">How it was tested</h2>
+  <p>I treated the model like software under test. Every build is run on claude.ai against live SEC data, twice per ticker in separate chats, and the two values are compared. The target is a gap under 10%. Faults found in a round are fixed at the cause in the next version, and the round is run again.</p>
+  <ul class="facts"><li>78 logged live runs</li><li>19 companies</li><li>18 versions</li></ul>
+</section>
+
+<section aria-labelledby="s5">
+  <h2 id="s5">Results</h2>
+  <p>In the two latest test rounds, 13 of 16 pairs of repeat runs landed within 10% of each other.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Fixes that held between test rounds">
+  <table>
+    <thead><tr><th>Company</th><th class="num">Gap before</th><th class="num">Gap after</th><th>What changed</th></tr></thead>
+    <tbody>
+      <tr><td>Exxon Mobil</td><td class="num">56%</td><td class="num">2.8%</td><td>The draft now gives the reportable segments, so both runs start from the same structure</td></tr>
+      <tr><td>Salesforce</td><td class="num">21.3%</td><td class="num">1.3%</td><td>Revenue lines taken from the income statement when no note split ties</td></tr>
+      <tr><td>Delta Air Lines</td><td class="num">8.0%</td><td class="num">1.3%</td><td>Steadier starting points for margins and the terminal value</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:14px"><b>Against hand-built models.</b> On Apple, the skill and a professor's hand-built model reach the same rating (DO NOT BUY), with a cost of equity of 12.4 to 12.6% against the professor's 13.28%. As a regression test, the bundled General Dynamics example rebuilds to exactly $382.57 a share on every release.</p>
+</section>
+
+<section aria-labelledby="s6">
+  <h2 id="s6">Limits: where it fails</h2>
+  <ul class="steps">
+    <li>U.S. non-financial companies only. Banks, insurers and REITs need a different model.</li>
+    <li>Unusual filings still trip the draft on some companies (for example share counts in the wrong unit, or subtotals built from the wrong lines, seen on McDonald's, Procter &amp; Gamble and Deere). The checker flags these and Claude repairs them in the run, which costs time.</li>
+    <li>Two runs of the same ticker can differ where growth is a judgment call. Repeat runs on Nvidia and McDonald's were about 15% apart.</li>
+    <li>Most large companies value below their market price under this method. I traced why instead of tuning inputs to match prices.</li>
+    <li>There is no track record against later prices. Nothing here claims the values are predictive.</li>
+    <li>The project is new. The test record above is my own; it is not usage by others.</li>
+    <li>This is a research and teaching project and not investment advice.</li>
+  </ul>
+</section>
+
+<section id="try" aria-labelledby="s7">
+  <h2 id="s7">Try it</h2>
+  <p>See a finished model first: an unedited output of a live run on Home Depot, with its checker report.</p>
+  <div class="downloads">
+    <a class="btn primary" href="../examples/HD%20model.xlsx">Home Depot workbook <em>XLSX · 78 KB</em></a>
+    <a class="btn" href="https://github.com/svemired-oss/equity-research/blob/main/examples/HD%20model.checks.md">Checker report</a>
+  </div>
+  <p>To run it yourself, follow the four install steps (about two minutes) in the repository, then ask Claude: "Build a valuation model for Home Depot." A run takes 15 to 35 minutes.</p>
+  <div class="downloads">
+    <a class="btn" href="https://github.com/svemired-oss/equity-research#try-it-4-steps-about-2-minutes">Install steps</a>
+    <a class="btn" href="https://github.com/svemired-oss/equity-research/blob/main/TESTING.md">Full test record</a>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Sravan Kumar Reddy Vemireddy · MBA 2026, University of Maryland, Robert H. Smith School of Business · <a href="https://www.linkedin.com/in/sravanvemireddy/">LinkedIn</a> · <a href="mailto:svemired@umd.edu">svemired@umd.edu</a></p>
+    <p>Everything here is educational work and not investment advice. Returns shown for stock pitches are hypothetical: they track a price since the pitch date and are not a traded position.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

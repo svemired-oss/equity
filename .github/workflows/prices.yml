@@ -1,0 +1,27 @@
+# Saves the latest closing prices to data/prices.json once per trading day.
+# Needs one repository secret named FINNHUB_KEY (Settings > Secrets and variables > Actions).
+name: Update prices
+on:
+  schedule:
+    - cron: '30 22 * * 1-5'   # 22:30 UTC, after the U.S. close, Monday to Friday
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/fetch_prices.mjs
+        env:
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+      - name: Commit the new prices
+        run: |
+          git config user.name "price-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/prices.json
+          git diff --cached --quiet || git commit -m "prices: update"
+          git push

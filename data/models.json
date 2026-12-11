@@ -1,0 +1,348 @@
+{
+  "_note": "Written by tools/extract_models.py from the Excel workbooks. Do not edit by hand.",
+  "units": "USD millions for revenue; USD per share for values",
+  "models": {
+    "GD": {
+      "workbook": "GD V4.xlsx",
+      "fiscalNote": "Calendar years",
+      "cells": {
+        "valuationDate": "Cover!E11",
+        "rating": "Cover!E15",
+        "priceInModel": "Cover!E17",
+        "valuePerShare": "Cover!E18",
+        "value12Month": "Cover!E19",
+        "dividendYield": "Cover!E22",
+        "costOfEquity": "DCF!B3",
+        "terminalGrowth": "DCF!B19",
+        "revenue": "Income statement!row 9"
+      },
+      "valuationDate": "2026-03-30",
+      "rating": "BUY",
+      "priceInModel": 340.71,
+      "valuePerShare": 388.20096381866955,
+      "value12Month": 408.20566784877155,
+      "dividendYield": 0.0182,
+      "costOfEquity": 0.07516355698662425,
+      "terminalGrowth": 0.025,
+      "scenarioSwitches": {
+        "Marine revenue": 2,
+        "Marine op.margin": 2,
+        "Combat revenue": 2,
+        "Combat op.margin": 2,
+        "IT revenue": 2,
+        "IT op .margin": 2
+      },
+      "savedScenario": "base",
+      "revenue": [
+        {
+          "year": 2021,
+          "value": 38469,
+          "forecast": false
+        },
+        {
+          "year": 2022,
+          "value": 39407,
+          "forecast": false
+        },
+        {
+          "year": 2023,
+          "value": 42272,
+          "forecast": false
+        },
+        {
+          "year": 2024,
+          "value": 47716,
+          "forecast": false
+        },
+        {
+          "year": 2025,
+          "value": 52550,
+          "forecast": false
+        },
+        {
+          "year": 2026,
+          "value": 54822.282936708856,
+          "forecast": true
+        },
+        {
+          "year": 2027,
+          "value": 57293.925862886084,
+          "forecast": true
+        },
+        {
+          "year": 2028,
+          "value": 60015.51964084699,
+          "forecast": true
+        },
+        {
+          "year": 2029,
+          "value": 62936.708732623236,
+          "forecast": true
+        },
+        {
+          "year": 2030,
+          "value": 66040.86297760533,
+          "forecast": true
+        },
+        {
+          "year": 2031,
+          "value": 69342.56657401752,
+          "forecast": true
+        }
+      ]
+    },
+    "FDX": {
+      "workbook": "FedEx final.xlsx",
+      "fiscalNote": "Fiscal years ending May 31",
+      "cells": {
+        "valuationDate": "Cover!E11",
+        "rating": "Cover!E15",
+        "priceInModel": "Cover!E17",
+        "valuePerShare": "Cover!E18",
+        "value12Month": "Cover!E19",
+        "dividendYield": "Cover!E22",
+        "costOfEquity": "DCF!B3",
+        "terminalGrowth": "DCF!B19",
+        "revenue": "Income statement!row 5"
+      },
+      "valuationDate": "2026-08-20",
+      "rating": "BUY",
+      "priceInModel": 249.31,
+      "valuePerShare": 286.31659402249977,
+      "value12Month": 300.0333581395321,
+      "dividendYield": 0.0239,
+      "costOfEquity": 0.1199027537435888,
+      "terminalGrowth": 0.028,
+      "scenarioSwitches": {
+        "US Ground -no of Packages": 2,
+        "US Ground - Revenue Per Package": 2,
+        "International Export - no of Packages": 2,
+        "International Export - Revenue per package": 2,
+        "Salaries & Employee Benefits-cogs": 2,
+        "Purchased Transportation-cogs": 2
+      },
+      "savedScenario": "base",
+      "revenue": [
+        {
+          "year": 2021,
+          "value": 83959,
+          "forecast": false
+        },
+        {
+          "year": 2022,
+          "value": 93512,
+          "forecast": false
+        },
+        {
+          "year": 2023,
+          "value": 90155,
+          "forecast": false
+        },
+        {
+          "year": 2024,
+          "value": 87693,
+          "forecast": false
+        },
+        {
+          "year": 2025,
+          "value": 87926,
+          "forecast": false
+        },
+        {
+          "year": 2026,
+          "value": 89241.19461895643,
+          "forecast": true
+        },
+        {
+          "year": 2027,
+          "value": 90885.18875365217,
+          "forecast": true
+        },
+        {
+          "year": 2028,
+          "value": 92899.46200250759,
+          "forecast": true
+        },
+        {
+          "year": 2029,
+          "value": 94849.33901121223,
+          "forecast": true
+        },
+        {
+          "year": 2030,
+          "value": 96850.63707215202,
+          "forecast": true
+        }
+      ]
+    },
+    "NEM": {
+      "workbook": "Newmont mining NV.xlsx",
+      "fiscalNote": "Calendar years",
+      "cells": {
+        "valuationDate": "Cover!E11",
+        "rating": "Cover!E15",
+        "priceInModel": "Cover!E17",
+        "valuePerShare": "Cover!E18",
+        "value12Month": "Cover!E19",
+        "dividendYield": "Cover!E22",
+        "costOfEquity": "DCF!B3",
+        "terminalGrowth": "DCF!B19",
+        "revenue": "Income statement!row 3"
+      },
+      "valuationDate": "2026-04-21",
+      "rating": "BUY",
+      "priceInModel": 101,
+      "valuePerShare": 108.41662496285578,
+      "value12Month": 114.20683162542262,
+      "dividendYield": 0.01,
+      "costOfEquity": 0.09313423855456673,
+      "terminalGrowth": 0.02,
+      "scenarioSwitches": {
+        "Gold Price": 2,
+        "Cost of Sales": 2
+      },
+      "savedScenario": "base",
+      "revenue": [
+        {
+          "year": 2020,
+          "value": 11497,
+          "forecast": false
+        },
+        {
+          "year": 2021,
+          "value": 12222,
+          "forecast": false
+        },
+        {
+          "year": 2022,
+          "value": 11915,
+          "forecast": false
+        },
+        {
+          "year": 2023,
+          "value": 11812,
+          "forecast": false
+        },
+        {
+          "year": 2024,
+          "value": 18682,
+          "forecast": false
+        },
+        {
+          "year": 2025,
+          "value": 22669,
+          "forecast": false
+        },
+        {
+          "year": 2026,
+          "value": 27610.771,
+          "forecast": true
+        },
+        {
+          "year": 2027,
+          "value": 31600.81657333333,
+          "forecast": true
+        },
+        {
+          "year": 2028,
+          "value": 32720.406426416666,
+          "forecast": true
+        },
+        {
+          "year": 2029,
+          "value": 33889.19384749433,
+          "forecast": true
+        },
+        {
+          "year": 2030,
+          "value": 34742.03313548482,
+          "forecast": true
+        }
+      ]
+    },
+    "ECL": {
+      "workbook": "ecolab dcf final.xlsx",
+      "fiscalNote": "Calendar years",
+      "cells": {
+        "valuationDate": "Cover!E11",
+        "rating": "Cover!E15",
+        "priceInModel": "Cover!E17",
+        "valuePerShare": "Cover!E18",
+        "value12Month": "Cover!E19",
+        "dividendYield": "Cover!E22",
+        "costOfEquity": "DCF!B3",
+        "terminalGrowth": "DCF!B19",
+        "revenue": "Income statement!row 7"
+      },
+      "valuationDate": "2025-12-14",
+      "rating": "SELL",
+      "priceInModel": 280.06,
+      "valuePerShare": 135.22597997519173,
+      "value12Month": 140.65169141052635,
+      "dividendYield": 0.0093,
+      "costOfEquity": 0.09911304860783154,
+      "terminalGrowth": 0.025,
+      "scenarioSwitches": {
+        "Global industrial rev(US)": 2,
+        "Global inst& spec rev(US)": 2,
+        "Global industrial COS(US)": 2,
+        "Global inst& spec COS(US)": 2,
+        "Goodwill": 2,
+        "Global industrial rev(EU)": 2
+      },
+      "savedScenario": "base",
+      "revenue": [
+        {
+          "year": 2020,
+          "value": 11790.27,
+          "forecast": false
+        },
+        {
+          "year": 2021,
+          "value": 12733.099999999999,
+          "forecast": false
+        },
+        {
+          "year": 2022,
+          "value": 14187.800000000001,
+          "forecast": false
+        },
+        {
+          "year": 2023,
+          "value": 15320.2,
+          "forecast": false
+        },
+        {
+          "year": 2024,
+          "value": 15741.399999999998,
+          "forecast": false
+        },
+        {
+          "year": 2025,
+          "value": 16419.484500000002,
+          "forecast": true
+        },
+        {
+          "year": 2026,
+          "value": 17127.844497500002,
+          "forecast": true
+        },
+        {
+          "year": 2027,
+          "value": 17830.733335225003,
+          "forecast": true
+        },
+        {
+          "year": 2028,
+          "value": 18564.18538006763,
+          "forecast": true
+        },
+        {
+          "year": 2029,
+          "value": 19329.582905779775,
+          "forecast": true
+        }
+      ]
+    }
+  }
+}

@@ -1,554 +1,238 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sravan Vemireddy — Equity Research Analyst</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#09090c;--bg1:#0f0f13;--bg2:#141418;
---border:#1f1f27;--border2:#2a2a35;
---text:#e6e1d8;--muted:#5c5a65;--muted2:#8a8795;
---gold:#c9a84c;--gold-dim:#8a6f2a;--green:#4bae7f;--red:#d95f5f;--slate:#7f9bcc;
---serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono','Courier New',monospace;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--gold);text-decoration:none}
-a:hover{color:var(--text)}
-
-.shell{display:grid;grid-template-columns:326px 1fr;max-width:1440px;margin:0 auto;min-height:100vh}
-
-/* ── LEFT RAIL ── */
-.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);background:var(--bg1);padding:28px 30px 0;display:flex;flex-direction:column;gap:19px}
-.rail::-webkit-scrollbar{width:6px}
-.rail::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
-.rail-portrait{width:96px;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;border:1px solid var(--border2);border-radius:3px;display:block}
-.rail-name{font-family:var(--serif);font-style:italic;font-size:29px;line-height:1.05;color:var(--text);margin-bottom:7px}
-.rail-role{font-family:var(--mono);font-size:10.5px;letter-spacing:0.11em;text-transform:uppercase;color:var(--gold);line-height:1.7}
-.rail-sec{border-top:1px solid var(--border);padding-top:18px}
-.rail-label{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.17em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-
-.proof{display:flex;flex-direction:column;gap:11px}
-.proof-item{display:flex;align-items:baseline;gap:11px}
-.proof-val{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--gold);line-height:1;white-space:nowrap;min-width:76px}
-.proof-val.green{color:var(--green)}
-.proof-txt{font-size:11.5px;color:var(--muted2);line-height:1.35;text-wrap:balance}
-
-.rail-links{display:flex;flex-direction:column;gap:9px}
-.rl{display:flex;flex-direction:column;gap:1px}
-.rl-k{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
-.rl-v{font-size:13px;color:var(--text)}
-a.rl-v:hover{color:var(--gold)}
-.status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:0.1em}
-.status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-.rail-cta{position:sticky;bottom:0;z-index:2;display:flex;flex-direction:column;gap:8px;margin-top:auto;padding:16px 0 24px;background:var(--bg1);border-top:1px solid var(--border)}
-.btn{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:11px 16px;border-radius:2px;text-align:center;transition:opacity .15s,background .15s,border-color .15s}
-.btn-solid{background:var(--gold);color:var(--bg)}
-.btn-solid:hover{opacity:.85;color:var(--bg)}
-.btn-ghost{border:1px solid var(--border2);color:var(--muted2)}
-.btn-ghost:hover{color:var(--text);border-color:var(--muted2)}
-
-/* ── RIGHT COLUMN ── */
-.main{min-width:0;padding:0 0 0 0}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 38px;height:50px;background:rgba(9,9,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.topbar-nav{display:flex;gap:26px;list-style:none}
-.topbar-nav a{font-family:var(--mono);font-size:10px;letter-spacing:0.11em;text-transform:uppercase;color:var(--muted2)}
-.topbar-nav a:hover{color:var(--text)}
-.topbar-live{font-family:var(--mono);font-size:9.5px;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted)}
-
-.block{padding:44px 38px;border-bottom:1px solid var(--border);scroll-margin-top:52px}
-.block:last-of-type{border-bottom:none}
-.blk-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:6px}
-.blk-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1.1;color:var(--text)}
-.blk-kicker{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.17em;text-transform:uppercase;color:var(--gold)}
-.blk-sub{font-size:13.5px;color:var(--muted2);line-height:1.6;max-width:640px;margin-bottom:26px}
-
-/* summary strip */
-.sumstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-bottom:20px}
-.sum{background:var(--bg1);padding:17px 19px}
-.sum-v{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--text);display:block;margin-bottom:3px;white-space:nowrap}
-.sum-v.gold{color:var(--gold)}.sum-v.green{color:var(--green)}.sum-v.red{color:var(--red)}
-.sum-k{font-size:10.5px;color:var(--muted2);text-transform:uppercase;letter-spacing:0.05em;line-height:1.3;display:block}
-
-/* pitch rows */
-.pitch-list{display:flex;flex-direction:column;gap:11px}
-.pitch-row{background:var(--bg1);border:1px solid var(--border);border-radius:3px;padding:20px 22px;display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:start;transition:border-color .15s}
-.pitch-row:hover{border-color:var(--border2)}
-.pr-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.pr-name{font-size:16px;font-weight:500;color:var(--text)}
-.pr-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted2);letter-spacing:0.04em;margin-bottom:10px}
-.pr-desc{font-size:12.5px;color:var(--muted2);line-height:1.6;max-width:520px}
-.pr-right{display:flex;flex-direction:column;gap:13px}
-.pr-prices{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:2px;overflow:hidden}
-.pr-cell{background:var(--bg2);padding:10px 12px}
-.pr-label{font-family:var(--mono);font-size:8.5px;color:var(--muted2);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:5px;white-space:nowrap}
-.pr-val{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--text);white-space:nowrap}
-.pr-val.gold{color:var(--gold)}.pr-val.pos{color:var(--green)}.pr-val.neg{color:var(--red)}.pr-val.neu{color:var(--muted2)}
-.live-sub{font-size:9px;color:var(--muted2);font-family:var(--mono);display:block;margin-top:3px;white-space:nowrap}
-.tag{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:0.08em;padding:3px 8px;border-radius:2px;display:inline-block}
-.tag-buy{background:rgba(75,174,127,.15);color:var(--green)}
-.tag-sell{background:rgba(217,95,95,.15);color:var(--red)}
-.spin-mark{color:var(--gold);font-family:var(--mono);font-size:9.5px}
-
-/* download pills */
-.dl-group{display:flex;gap:9px;flex-wrap:wrap}
-.dl-link{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;border-radius:3px;padding:8px 11px;display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.2;white-space:nowrap;color:var(--gold);border:1px solid rgba(201,168,76,.42);background:rgba(201,168,76,.09);transition:color .15s,border-color .15s,background .15s}
-.dl-link:hover{color:var(--gold);border-color:var(--gold);background:rgba(201,168,76,.18)}
-.dl-link.report{color:var(--slate);border-color:rgba(127,155,204,.42);background:rgba(127,155,204,.09)}
-.dl-link.report:hover{color:var(--slate);border-color:var(--slate);background:rgba(127,155,204,.18)}
-.dl-link em{font-style:normal;font-weight:400;font-size:8.5px;letter-spacing:0.05em;color:currentColor;opacity:.62;text-transform:none}
-
-.footnote{font-size:11px;color:var(--muted);line-height:1.65;margin-top:16px;padding-left:13px;border-left:2px solid var(--border2)}
-.footnote b{color:var(--muted2);font-weight:500}
-
-/* attribution */
-.attrib{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-.att-card{background:var(--bg1);border:1px solid var(--border);border-radius:3px;padding:19px}
-.att-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:15px}
-.att-sec{font-family:var(--mono);font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted2)}
-.att-d{font-family:var(--mono);font-size:16px;font-weight:600}
-.att-d.pos{color:var(--green)}.att-d.neg{color:var(--red)}
-.bar{display:flex;align-items:center;gap:11px;margin-bottom:9px}
-.bar:last-child{margin-bottom:0}
-.bar-k{font-size:11.5px;color:var(--muted2);width:74px;flex-shrink:0}
-.bar-t{flex:1;height:5px;background:var(--border2);border-radius:3px;overflow:hidden}
-.bar-f{height:100%;border-radius:3px}
-.bar-f.gold{background:var(--gold)}.bar-f.grey{background:var(--muted)}
-.bar-p{font-family:var(--mono);font-size:11.5px;font-weight:500;width:50px;text-align:right}
-.bar-p.gold{color:var(--gold)}.bar-p.grey{color:var(--muted2)}
-
-/* experience */
-.exp{display:flex;flex-direction:column}
-.exp-item{display:grid;grid-template-columns:168px 1fr;gap:32px;padding:20px 0;border-bottom:1px solid var(--border)}
-.exp-item:first-child{padding-top:0}
-.exp-item:last-child{border-bottom:none;padding-bottom:0}
-.exp-when{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px}
-.exp-org{font-size:11.5px;color:var(--muted2);line-height:1.45}
-.exp-role{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--text);margin-bottom:7px;line-height:1.2}
-.exp-b{list-style:none;display:flex;flex-direction:column;gap:4px}
-.exp-b li{font-size:12.5px;color:var(--muted2);line-height:1.55;display:flex;gap:9px}
-.exp-b li::before{content:'→';color:var(--gold-dim);flex-shrink:0;font-family:var(--mono);font-size:10.5px;margin-top:2px}
-.exp-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.exp-tag{font-family:var(--mono);font-size:9.5px;color:var(--muted2);border:1px solid var(--border2);padding:3px 8px;border-radius:2px}
-
-/* credentials */
-.creds{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:16px}
-.cred{background:var(--bg1);border:1px solid var(--border);border-radius:3px;padding:22px}
-.cred-s{font-size:13px;color:var(--text);font-weight:500;margin-bottom:6px}
-.cred-d{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--gold);line-height:1.15;margin-bottom:6px}
-.cred-m{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:0.04em}
-.cred-t{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
-.cred-t span{font-size:11px;color:var(--muted2);border:1px solid var(--border2);border-radius:2px;padding:4px 9px}
-.certs{display:flex;flex-wrap:wrap;gap:7px}
-.cert{font-family:var(--mono);font-size:9.5px;letter-spacing:0.04em;color:var(--muted2);background:var(--bg2);border:1px solid var(--border);border-radius:2px;padding:7px 10px}
-
-.foot{padding:18px 38px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--border)}
-.foot span{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:0.07em}
-
-@media (max-width:1180px){
-  .pitch-row{grid-template-columns:1fr;gap:18px}
-  .attrib{grid-template-columns:1fr}
-}
-@media (max-width:900px){
-  .shell{grid-template-columns:1fr}
-  .rail{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);padding:28px 22px;gap:20px}
-  .rail-cta{position:static;margin-top:0;padding-bottom:0}
-  .block{padding:34px 22px}
-  .topbar{padding:0 22px}
-  .topbar-nav{display:none}
-  .sumstrip{grid-template-columns:1fr 1fr}
-  .pr-prices{grid-template-columns:1fr 1fr}
-  .exp-item{grid-template-columns:1fr;gap:8px}
-  .creds{grid-template-columns:1fr}
-  .foot{padding:18px 22px}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sravan Vemireddy | Finance analyst who builds with AI</title>
+<meta name="description" content="Finance models, four tracked stock pitches, an open-source AI equity research skill and a 23-year study of weather and stock returns.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sravan Vemireddy">
+<meta property="og:title" content="Sravan Vemireddy | Finance analyst who builds with AI">
+<meta property="og:description" content="Finance models, four tracked stock pitches, an open-source AI equity research skill and a 23-year study of weather and stock returns.">
+<meta property="og:url" content="https://svemired-oss.github.io/equity/">
+<meta property="og:image" content="https://svemired-oss.github.io/equity/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Sravan Vemireddy: finance models, an AI equity research skill, investment calls and a weather study.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="shell">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sravan Vemireddy</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work">AI skill</a>
+      <a href="index.html#calls">Investment calls</a>
+      <a href="index.html#weather">Weather study</a>
+      <a href="index.html#founder">Founder record</a>
+      <a href="index.html#background">Background</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
 
-<!-- ══ LEFT RAIL ══ -->
-<aside class="rail">
+<section class="hero" aria-labelledby="who">
   <div>
-    <img class="rail-portrait" src="photo.jpg" alt="Sravan Vemireddy">
-  </div>
-  <div>
-    <h1 class="rail-name">Sravan Vemireddy</h1>
-    <div class="rail-role">Equity Research Analyst<br>Industrials &amp; Materials</div>
-  </div>
-  <div class="rail-sec">
-    <div class="rail-label">Proof</div>
-    <div class="proof">
-      <div class="proof-item"><span class="proof-val green">+26.5<span style="font-size:12px"> pts</span></span><span class="proof-txt">Industrials alpha vs S&amp;P</span></div>
-      <div class="proof-item"><span class="proof-val">20+</span><span class="proof-txt">Models built for committee</span></div>
-      <div class="proof-item"><span class="proof-val">$6M</span><span class="proof-txt">Business run as founder &amp; CEO</span></div>
-      <div class="proof-item"><span class="proof-val">120%</span><span class="proof-txt">ROI on exit to Swiggy</span></div>
-    </div>
-  </div>
-
-  <div class="rail-sec">
-    <div class="rail-label">Contact</div>
-    <div class="rail-links">
-      <div class="rl"><span class="rl-k">Email</span><a class="rl-v" href="mailto:svemired@umd.edu?subject=Equity%20Research%20Opportunity">svemired@umd.edu</a></div>
-      <div class="rl"><span class="rl-k">Phone</span><a class="rl-v" href="tel:+12405014659">(240) 501-4659</a></div>
-      <div class="rl"><span class="rl-k">LinkedIn</span><a class="rl-v" href="https://www.linkedin.com/in/sravanvemireddy/" target="_blank">/in/sravanvemireddy</a></div>
-      <div class="rl" style="margin-top:5px"><span class="rl-k">Availability</span><span class="status">Full-time, Summer 2026</span></div>
-    </div>
-  </div>
-
-  <div class="rail-cta">
-    <a class="btn btn-solid" href="https://svemired-oss.github.io/equity/Sravan_Vemireddy_Equity_Research_Resume.pdf" target="_blank">Download Resume ↓</a>
-    <a class="btn btn-ghost" href="mailto:svemired@umd.edu?subject=Equity%20Research%20Opportunity">Email me</a>
-  </div>
-</aside>
-
-<!-- ══ MAIN ══ -->
-<main class="main">
-  <div class="topbar">
-    <ul class="topbar-nav">
-      <li><a href="#coverage">Coverage</a></li>
-      <li><a href="#attribution">Attribution</a></li>
-      <li><a href="#background">Background</a></li>
-      <li><a href="#credentials">Credentials</a></li>
+    <h1 id="who">Sravan Vemireddy</h1>
+    <p class="role">Finance analyst who builds with AI. Former founder. MBA, UMD Smith.</p>
+    <p class="lede">I ran two small businesses and owned their numbers; now I build financial models and the AI tools that build and check them.</p>
+    <ul class="proof">
+      <li><b>3 of 3</b><span>buy pitches funded by a student-managed fund's investment committee</span></li>
+      <li><b>6 years</b><span>running my own rail infrastructure firm</span></li>
+      <li><b>1 small exit</b><span>a cloud kitchen sold to Swiggy ten months after launch: about 15 lakh rupees in, 35 lakh out</span></li>
     </ul>
-    <span class="topbar-live" id="last-updated">Prices updating…</span>
+    <div class="actions">
+      <a class="btn primary" href="Sravan_Vemireddy_Resume.pdf">Resume <em>PDF · 56 KB</em></a>
+      <a class="btn" href="https://www.linkedin.com/in/sravanvemireddy/">LinkedIn</a>
+      <a class="btn" href="mailto:svemired@umd.edu">Email me</a>
+    </div>
+    <p class="small muted" style="margin-top:14px">Open to full-time roles. Based in College Park, MD; can relocate anywhere in the U.S.</p>
   </div>
+  <img src="assets/photo.jpg" width="150" height="150" alt="Portrait of Sravan Vemireddy">
+</section>
 
-  <!-- COVERAGE -->
-  <section class="block" id="coverage">
-    <div class="blk-head">
-      <h2 class="blk-title">Coverage &amp; live scorecard</h2>
-      <span class="blk-kicker">Buy-side calls</span>
-    </div>
-    <p class="blk-sub">Operator-turned-analyst — seven years building and running businesses, now covering Industrials &amp; Materials on the buy side at Maryland's $9.8M Mayer Fund. Every call I've taken to the investment committee is below, tracked against the live market price: thesis, valuation, outcome, and the underlying work, all in one row.</p>
-
-    <div class="sumstrip">
-      <div class="sum"><span class="sum-v gold">4</span><span class="sum-k">Companies pitched</span></div>
-      <div class="sum"><span class="sum-v" id="sc-hitrate">—</span><span class="sum-k">Hit rate</span></div>
-      <div class="sum"><span class="sum-v" id="sc-avgreturn">—</span><span class="sum-k">Avg return vs pitch</span></div>
-      <div class="sum"><span class="sum-v green">+26.5 pts</span><span class="sum-k">Industrials alpha</span></div>
-    </div>
-
-    <div class="pitch-list" id="pitch-list"></div>
-
-    <p class="footnote"><b>† FedEx is spin-adjusted</b> for the Jun&nbsp;2026 FedEx Freight (FDXF) separation — live value&nbsp;=&nbsp;FDX&nbsp;+&nbsp;0.5&nbsp;×&nbsp;FDXF against the pre-spin pitch price. Prices via Finnhub; SELL P&amp;L inverts.</p>
-  </section>
-
-  <!-- ATTRIBUTION -->
-  <section class="block" id="attribution">
-    <div class="blk-head">
-      <h2 class="blk-title">Sector attribution</h2>
-      <span class="blk-kicker">Mayer Fund · $9.8M AUM</span>
-    </div>
-    <p class="blk-sub">Full-year sector performance against the S&amp;P 500 for the two sectors I cover.</p>
-    <div class="attrib" style="margin-top:0">
-      <div class="att-card">
-        <div class="att-top"><span class="att-sec">Industrials</span><span class="att-d pos">+26.54 pts</span></div>
-        <div class="bar"><span class="bar-k">Mayer Fund</span><div class="bar-t"><div class="bar-f gold" style="width:100%"></div></div><span class="bar-p gold">49.96%</span></div>
-        <div class="bar"><span class="bar-k">S&amp;P 500</span><div class="bar-t"><div class="bar-f grey" style="width:47%"></div></div><span class="bar-p grey">23.42%</span></div>
-      </div>
-      <div class="att-card">
-        <div class="att-top"><span class="att-sec">Materials</span><span class="att-d neg">–8.94 pts</span></div>
-        <div class="bar"><span class="bar-k">Mayer Fund</span><div class="bar-t"><div class="bar-f gold" style="width:44%"></div></div><span class="bar-p gold">6.90%</span></div>
-        <div class="bar"><span class="bar-k">S&amp;P 500</span><div class="bar-t"><div class="bar-f grey" style="width:100%"></div></div><span class="bar-p grey">15.84%</span></div>
+<section id="work" aria-labelledby="work-h">
+  <p class="eyebrow">Work · Lead project</p>
+  <h2 id="work-h">An AI equity analyst you can audit</h2>
+  <p class="section-intro">An open-source Claude skill I designed, built and tested in 2026. Give it a ticker and it builds an editable Excel valuation model from live SEC filings.</p>
+  <div class="card lead">
+    <div>
+      <p><b>What it builds.</b> A segment revenue build, three linked statements and a free cash flow to equity DCF, in one workbook with about 2,000 live formulas. Every assumption carries a written reason and a cited source.</p>
+      <p><b>How it is tested.</b> Claude decides, code calculates, and a checker blocks any model whose statements do not tie. Each version is run twice per company and the two values compared.</p>
+      <ul class="facts"><li>78 logged live runs</li><li>19 companies</li><li>18 versions</li><li>13 of 16 repeat pairs within 10%</li></ul>
+      <p class="small muted">Benchmarked against a professor's hand-built Apple model: same rating. The case study also lists where it fails.</p>
+      <div class="actions" style="margin-top:8px">
+        <a class="btn primary" href="projects/equity-research.html">Read the case study</a>
+        <a class="btn" href="https://github.com/svemired-oss/equity-research">Repository</a>
       </div>
     </div>
-    <p class="footnote">Sector attribution and fund-level results are drawn from the Mayer Fund full-year performance report.</p>
-  </section>
-
-  <!-- BACKGROUND -->
-  <section class="block" id="background">
-    <div class="blk-head">
-      <h2 class="blk-title">Background</h2>
-      <span class="blk-kicker">Operator → analyst</span>
-    </div>
-    <p class="blk-sub">Seven years running businesses before the analyst seat — P&amp;L ownership, a completed sell-side exit, and project finance on a $100M capex build.</p>
-
-    <div class="exp">
-      <div class="exp-item">
-        <div>
-          <div class="exp-when">Apr 2025 — Present</div>
-          <div class="exp-org">Mayer Fund<br>University of Maryland<br>$9.8M AUM</div>
-        </div>
-        <div>
-          <div class="exp-role">Equity Research Analyst — Industrials &amp; Materials</div>
-          <ul class="exp-b">
-            <li>Cover 20+ companies; build integrated 3-statement models with segment-level operating drivers, DCF, comps, and precedent transactions.</li>
-            <li>Pitch BUY/SELL theses to a 10-member investment committee, directly influencing capital allocation on a $9.8M fund.</li>
-            <li>Primary research via Bloomberg Terminal (FA, ERN, CF, EQS, RV, COMB), filings, and earnings transcripts.</li>
-          </ul>
-          <div class="exp-tags"><span class="exp-tag">DCF</span><span class="exp-tag">Comps</span><span class="exp-tag">LBO</span><span class="exp-tag">Bloomberg</span><span class="exp-tag">Capital IQ</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-when">Apr 2025 — Present</div>
-          <div class="exp-org">UMD · Smith School<br>60+ MBA students</div>
-        </div>
-        <div>
-          <div class="exp-role">Graduate Teaching Assistant — Corporate Finance</div>
-          <ul class="exp-b">
-            <li>Lead weekly recitations and office hours on valuation, M&amp;A, and corporate finance for 60+ MBAs; lifted average grades ~15% with targeted quantitative feedback.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-when">Nov 2018 — Jul 2024</div>
-          <div class="exp-org">Rohini Infratech<br>Hyderabad, India<br>50+ workforce</div>
-        </div>
-        <div>
-          <div class="exp-role">Founder &amp; CEO</div>
-          <ul class="exp-b">
-            <li>Built and ran a $6M infrastructure services firm serving Indian Railways — P&amp;L owner, lender negotiations, bid strategy, payroll.</li>
-            <li>Secured $360K+ in multi-year Railway contracts via alternate-supplier benchmarking; grew share 20%, 10% YoY cost reduction.</li>
-          </ul>
-          <div class="exp-tags"><span class="exp-tag">P&amp;L ownership</span><span class="exp-tag">Financial modeling</span><span class="exp-tag">Procurement</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-when">Apr 2021 — Feb 2022</div>
-          <div class="exp-org">Finom Foods<br>Exit to Swiggy<br>10 months · 120% ROI</div>
-        </div>
-        <div>
-          <div class="exp-role">Co-Founder &amp; Operations Manager</div>
-          <ul class="exp-b">
-            <li>Unit-economics and contribution-margin analysis across 8 product lines; optimized pricing and product mix.</li>
-            <li>Executed strategic exit to Swiggy at 120% ROI in 10 months — first completed M&amp;A transaction, sell side.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-when">Feb 2017 — Jul 2018</div>
-          <div class="exp-org">Mitsubishi Elevator India</div>
-        </div>
-        <div>
-          <div class="exp-role">Junior Engineer — Project Finance &amp; Operations</div>
-          <ul class="exp-b">
-            <li>Financial and operational reporting on a $100M capex project — variance analysis and cross-functional coordination.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CREDENTIALS -->
-  <section class="block" id="credentials">
-    <div class="blk-head">
-      <h2 class="blk-title">Credentials</h2>
-      <span class="blk-kicker">Education &amp; tooling</span>
-    </div>
-    <div class="creds" style="margin-top:20px">
-      <div class="cred">
-        <div class="cred-s">University of Maryland — Robert H. Smith School of Business</div>
-        <div class="cred-d">MBA, Finance · GPA 3.7 / 4.0</div>
-        <div class="cred-m">Aug 2024 — May 2026 · College Park, MD</div>
-        <div class="cred-t"><span>Smith Fellowship — merit, top 10%</span><span>Winner — MBA Strategy Case Competition (25+ teams)</span></div>
-      </div>
-      <div class="cred">
-        <div class="cred-s">Anurag University</div>
-        <div class="cred-d">B.Tech, Mechanical Engineering</div>
-        <div class="cred-m">Aug 2012 — May 2016 · Hyderabad, India</div>
-      </div>
-    </div>
-    <div class="certs">
-      <span class="cert">Bloomberg Market Concepts</span>
-      <span class="cert">Bloomberg Terminal</span>
-      <span class="cert">Capital IQ</span>
-      <span class="cert">Lean Six Sigma</span>
-      <span class="cert">Python · pandas</span>
-      <span class="cert">SQL</span>
-      <span class="cert">Advanced Excel</span>
-    </div>
-  </section>
-
-  <div class="foot">
-    <span>© 2026 Sravan Kumar Reddy Vemireddy · MBA '26 · UMD Smith</span>
-    <span>Live prices via Finnhub</span>
+    <a href="projects/equity-research.html"><img src="assets/skill-cover.png" width="1018" height="551" loading="lazy" alt="Cover sheet of a valuation workbook built by the skill, showing value per share, rating and scenario switches."></a>
   </div>
-</main>
-</div>
+</section>
 
-<script>
-const LOGOS = {
-  GD:  { src: 'gd-logo.png',  aspect: 17.31 },
-  FDX: { src: 'fdx-logo.png', aspect: 3.19 },
-  NEM: { src: 'nem-logo.png', aspect: 6.38 },
-  ECL: { src: 'ecl-logo.png', aspect: 4.91 },
-};
-
-// Wordmarks are trimmed to their ink, so each has its own aspect. The pill is
-// sized from that aspect to render every mark at the same optical height.
-function logoImg(ticker, boxH, markH, maxW) {
-  const L = LOGOS[ticker];
-  const padX = Math.round(boxH * 0.26);
-  const w = Math.min(maxW, Math.round(L.aspect * markH) + padX * 2);
-  return '<span style="width:'+w+'px;height:'+boxH+'px;border-radius:4px;background:#fff;'
-    + 'display:inline-flex;align-items:center;justify-content:center;padding:0 '+padX+'px;'
-    + 'flex-shrink:0;box-sizing:border-box">'
-    + '<img src="'+L.src+'" alt="'+ticker+'" style="width:100%;max-height:'+markH+'px;object-fit:contain;display:block">'
-    + '</span>';
-}
-
-const PITCHES = [
-  {
-    ticker:'GD', company:'General Dynamics', sector:'Industrials', thesis:'BUY',
-    date:'Mar 21, 2026', pitchPrice:347.37, target:424.27,
-    desc:'BUY — record $118B backlog for multi-year visibility, Aerospace and Gulfstream as the upside lever, and disciplined capital returns; bottom-up FCFE by segment.',
-    modelUrl:'https://svemired-oss.github.io/equity/GD V4.xlsx',
-    reportUrl:'https://svemired-oss.github.io/equity/GD%20pitch%20report.pdf',
-  },
-  {
-    ticker:'FDX', company:'FedEx', sector:'Industrials', thesis:'BUY',
-    date:'Oct 10, 2025', pitchPrice:249.31, target:300.03,
-    desc:'BUY — global trade recovery, DRIVE and Network 2.0 cost-out, and strong free cash flow, on a full DCF. Position spin-adjusted for the Jun 2026 FedEx Freight separation.',
-    modelUrl:'https://svemired-oss.github.io/equity/FedEx final.xlsx',
-    reportUrl:'https://svemired-oss.github.io/equity/Fedex%20pitch%20report.pdf',
-    spinoff:{ ticker:'FDXF', ratio:0.5, exDate:'Jun 1, 2026' },
-  },
-  {
-    ticker:'NEM', company:'Newmont', sector:'Materials', thesis:'BUY',
-    date:'Feb 10, 2026', pitchPrice:101.15, target:114.21,
-    desc:'BUY — largest global gold producer with Tier-1 scale, strong free cash flow, and a gold-linked dividend policy; commodity-sensitivity DCF.',
-    modelUrl:'https://svemired-oss.github.io/equity/Newmont mining NV.xlsx',
-    reportUrl:'https://svemired-oss.github.io/equity/NEM%20pitch%20report.pdf',
-  },
-  {
-    ticker:'ECL', company:'Ecolab', sector:'Materials', thesis:'SELL',
-    date:'Oct 21, 2025', pitchPrice:280.06, target:152.11,
-    desc:'Contrarian SELL — a quality compounder priced for perfection; DCF and comps implied ~46% downside at pitch. A well-argued SELL is where judgment shows.',
-    modelUrl:'https://svemired-oss.github.io/equity/ecolab dcf final.xlsx',
-    reportUrl:'https://svemired-oss.github.io/equity/Ecolab%20pitch.pdf',
-  },
-];
-
-const FINNHUB_KEY = 'd7t05ppr01qugn08rqbgd7t05ppr01qugn08rqc0';
-const livePrices = {};
-
-function isUSMarketOpen(){
-  const et = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
-  const d = et.getDay();
-  if (d === 0 || d === 6) return false;
-  const m = et.getHours()*60 + et.getMinutes();
-  return m >= 570 && m < 960;
-}
-
-async function fetchPrice(ticker){
-  try{
-    const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${ticker}&token=${FINNHUB_KEY}`);
-    if (res.ok){
-      const d = await res.json();
-      const price = d?.c || d?.pc;
-      if (price > 0){ livePrices[ticker] = { price, isMarketOpen: isUSMarketOpen() }; return price; }
-    }
-  }catch(e){}
-  return null;
-}
-
-const fmt = (n,dec=2) => n.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-
-function allTickers(){
-  const s = new Set();
-  PITCHES.forEach(p => { s.add(p.ticker); if (p.spinoff) s.add(p.spinoff.ticker); });
-  return [...s];
-}
-
-// Spin-adjusted value: FedEx holders received 1 FDXF per 2 FDX, so the
-// like-for-like position is FDX + 0.5 × FDXF against the pre-spin pitch.
-function effectiveLive(p, prices){
-  const base = prices[p.ticker];
-  if (!base) return null;
-  if (p.spinoff){
-    const spin = prices[p.spinoff.ticker];
-    if (spin && spin.price > 0)
-      return { price: base.price + p.spinoff.ratio*spin.price, isMarketOpen: base.isMarketOpen, spinPending:false };
-    return { price: base.price, isMarketOpen: base.isMarketOpen, spinPending:true };
-  }
-  return { price: base.price, isMarketOpen: base.isMarketOpen };
-}
-
-function renderPitches(prices){
-  let hits = 0, total = 0, counted = 0;
-
-  document.getElementById('pitch-list').innerHTML = PITCHES.map(p => {
-    const eff = effectiveLive(p, prices);
-    const live = eff ? eff.price : null;
-    const isSell = p.thesis === 'SELL';
-    let liveHtml = '<span class="pr-val neu">—</span>';
-    let pnlHtml  = '<span class="pr-val neu">—</span>';
-
-    if (live !== null){
-      const raw = ((live - p.pitchPrice)/p.pitchPrice)*100;
-      const adj = isSell ? -raw : raw;
-      if (adj > 0) hits++;
-      total += adj; counted++;
-      const closed = eff.isMarketOpen ? '' : '<span class="live-sub">Last close</span>';
-      const spin = p.spinoff
-        ? (eff.spinPending ? '<span class="live-sub">FDXF feed pending</span>' : '<span class="live-sub">incl. ½·FDXF †</span>')
-        : '';
-      liveHtml = '<span class="pr-val">$'+fmt(live)+'</span>'+closed+spin;
-      pnlHtml = '<span class="pr-val '+(adj>=0?'pos':'neg')+'">'+(adj>=0?'+':'')+fmt(adj)+'%</span>';
-    }
-
-    return `<div class="pitch-row">
+<section id="calls" aria-labelledby="calls-h">
+  <p class="eyebrow">Investment calls</p>
+  <h2 id="calls-h">Four pitches, tracked against the market</h2>
+  <p class="section-intro">As an equity research analyst at the Mayer Fund, the University of Maryland's student-managed fund ($9.8M), I pitched four calls to a 10-member investment committee. All three buys were funded. Every call is below, including the one that is behind.</p>
+  <div class="cards" style="margin-bottom:16px">
+    <div class="card"><p class="small muted" style="margin:0">Calls ahead since pitch</p><p style="font:600 26px/1.3 var(--serif);margin:0" data-summary="hit">—</p></div>
+    <div class="card"><p class="small muted" style="margin:0">Average return since pitch, equal weight</p><p style="font:600 26px/1.3 var(--serif);margin:0" data-summary="avg">—</p></div>
+  </div>
+    <article class="pitch">
       <div>
-        <div class="pr-head">
-          ${logoImg(p.ticker, 30, 14, 152)}
-          <span class="pr-name">${p.company}</span>
-          <span class="tag ${isSell?'tag-sell':'tag-buy'}">${p.thesis}</span>
-        </div>
-        <div class="pr-meta">${p.ticker} · ${p.sector} · Pitched ${p.date}${p.spinoff?' · <span class="spin-mark">SPIN-ADJ †</span>':''}</div>
-        <div class="pr-desc">${p.desc}</div>
+        <h3><a href="pitches/gd.html">General Dynamics</a> <span class="tag buy">BUY</span></h3>
+        <p class="small muted">GD · Industrials · Pitched Mar 21, 2026</p>
+        <p class="small">Record $118B backlog gives multi-year visibility, with Gulfstream as the upside. Valued with a bottom-up free cash flow to equity model by segment.</p>
+        <a class="more small" href="pitches/gd.html">See the model and report<span aria-hidden="true"> →</span></a>
       </div>
-      <div class="pr-right">
-        <div class="pr-prices">
-          <div class="pr-cell"><div class="pr-label">Pitch</div><span class="pr-val">$${fmt(p.pitchPrice)}</span></div>
-          <div class="pr-cell"><div class="pr-label">12-Mo Target</div><span class="pr-val gold">$${fmt(p.target)}</span></div>
-          <div class="pr-cell"><div class="pr-label">Live</div>${liveHtml}</div>
-          <div class="pr-cell"><div class="pr-label">P&L vs Pitch</div>${pnlHtml}</div>
-        </div>
-        <div class="dl-group">
-          ${p.reportUrl ? `<a class="dl-link report" title="PDF pitch note — thesis, key drivers, valuation, risks" href="${p.reportUrl}" target="_blank">Report ↓<em>Pitch note · PDF</em></a>` : ''}
-          <a class="dl-link" title="Excel workbook — 3-statement build, DCF, comps, scenario sensitivity" href="${p.modelUrl}" target="_blank">Model ↓<em>DCF workbook · XLSX</em></a>
-        </div>
+      <dl class="stats">
+        <div><dt>Pitch price</dt><dd>$347.37</dd></div>
+        <div><dt>12-month target</dt><dd>$424.27</dd></div>
+        <div><dt>Latest saved price</dt><dd data-latest="GD">—</dd></div>
+        <div><dt>Return since pitch</dt><dd class="num" data-return="GD">—</dd></div>
+      </dl>
+    </article>
+    <article class="pitch">
+      <div>
+        <h3><a href="pitches/fdx.html">FedEx</a> <span class="tag buy">BUY</span></h3>
+        <p class="small muted">FDX · Industrials · Pitched Oct 10, 2025 · spin-adjusted</p>
+        <p class="small">An announced cost-savings program (DRIVE and Network 2.0) that I judged the market was underpricing, on a full DCF.</p>
+        <a class="more small" href="pitches/fdx.html">See the model and report<span aria-hidden="true"> →</span></a>
       </div>
-    </div>`;
-  }).join('');
+      <dl class="stats">
+        <div><dt>Pitch price</dt><dd>$249.31</dd></div>
+        <div><dt>12-month target</dt><dd>$300.03</dd></div>
+        <div><dt>Latest value, FDX + ½ FDXF</dt><dd data-latest="FDX">—</dd></div>
+        <div><dt>Return since pitch</dt><dd class="num" data-return="FDX">—</dd></div>
+      </dl>
+    </article>
+    <article class="pitch">
+      <div>
+        <h3><a href="pitches/nem.html">Newmont</a> <span class="tag buy">BUY</span></h3>
+        <p class="small muted">NEM · Materials · Pitched Feb 10, 2026</p>
+        <p class="small">Largest gold producer, Tier 1 assets, strong free cash flow. A DCF tested against gold-price scenarios.</p>
+        <a class="more small" href="pitches/nem.html">See the model and report<span aria-hidden="true"> →</span></a>
+      </div>
+      <dl class="stats">
+        <div><dt>Pitch price</dt><dd>$101.15</dd></div>
+        <div><dt>12-month target</dt><dd>$114.21</dd></div>
+        <div><dt>Latest saved price</dt><dd data-latest="NEM">—</dd></div>
+        <div><dt>Return since pitch</dt><dd class="num" data-return="NEM">—</dd></div>
+      </dl>
+    </article>
+    <article class="pitch">
+      <div>
+        <h3><a href="pitches/ecl.html">Ecolab</a> <span class="tag sell">SELL</span></h3>
+        <p class="small muted">ECL · Materials · Pitched Oct 21, 2025</p>
+        <p class="small">A quality business priced for perfection. The DCF and comps put fair value far below the price at pitch. This call is behind so far.</p>
+        <a class="more small" href="pitches/ecl.html">See the model and report<span aria-hidden="true"> →</span></a>
+      </div>
+      <dl class="stats">
+        <div><dt>Pitch price</dt><dd>$280.06</dd></div>
+        <div><dt>12-month target</dt><dd>$152.11</dd></div>
+        <div><dt>Latest saved price</dt><dd data-latest="ECL">—</dd></div>
+        <div><dt>Return since pitch</dt><dd class="num" data-return="ECL">—</dd></div>
+      </dl>
+    </article>
+  <p class="note"><b>How returns are worked out.</b> Each return is hypothetical: it compares the latest saved closing price with the price on the pitch date and is not a traded position. Entry is at the pitch-date price. Dividends are excluded. A SELL gains when the price falls, so its return is inverted. FedEx is spin-adjusted: holders received one FedEx Freight (FDXF) share for every two FedEx shares in June 2026, so its value is FDX + 0.5 × FDXF against the pre-spin pitch price. <span data-asof>Prices are loaded from a saved file.</span> This is educational work and not investment advice.</p>
 
-  if (counted){
-    const hitRate = hits/counted*100, avg = total/counted;
-    const hr = document.getElementById('sc-hitrate');
-    hr.textContent = fmt(hitRate,0)+'%';
-    hr.className = 'sum-v ' + (hitRate>=50?'green':'red');
-    const ar = document.getElementById('sc-avgreturn');
-    ar.textContent = (avg>=0?'+':'')+fmt(avg)+'%';
-    ar.className = 'sum-v ' + (avg>=0?'green':'red');
-  }
-}
+  <h3 id="sector" style="margin-top:34px">Sector results at the fund</h3>
+  <p class="section-intro">From the Mayer Fund's full-year performance report dated March 31, 2026. These are the fund's sector returns for the two sectors I covered, not the returns of my pitches alone.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Sector results table">
+  <table>
+    <thead><tr><th>Sector</th><th class="num">Mayer Fund</th><th class="num">S&amp;P 500 sector</th><th class="num">Difference</th></tr></thead>
+    <tbody>
+      <tr><td>Industrials</td><td class="num">49.96%</td><td class="num">23.42%</td><td class="num pos">+26.5 points</td></tr>
+      <tr><td>Materials</td><td class="num">6.90%</td><td class="num">15.84%</td><td class="num neg">−8.9 points</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:10px">Industrials coverage outperformed the sector benchmark by 26.5 points (49.96% vs 23.42%). Materials trailed its benchmark by 8.9 points (6.90% vs 15.84%). Source: <a href="Mayer%20Fund%20Performance%20Report%20full%20year.pdf">fund performance report (PDF · 639 KB)</a>.</p>
+</section>
 
-async function loadAll(){
-  await Promise.all(allTickers().map(fetchPrice));
-  renderPitches(livePrices);
-  const t = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('last-updated').textContent =
-    (isUSMarketOpen() ? 'Live · updated ' : 'Market closed · last close ') + t;
-}
+<section id="weather" aria-labelledby="weather-h">
+  <p class="eyebrow">Research study</p>
+  <h2 id="weather-h">Does weather move stocks?</h2>
+  <div class="card">
+    <p>A 23-year test of daily stock returns against cloud cover, in New York and seven more exchange cities. The answer: no detectable effect. I report the null result and withhold any forecast.</p>
+    <ul class="facts"><li>23 years</li><li>5,819 trading days</li><li>8 stock markets</li><li>0 of 7 other cities significant</li></ul>
+    <div class="actions" style="margin-top:8px">
+      <a class="btn primary" href="projects/weather.html">Read the case study</a>
+      <a class="btn" href="https://weather-is-it.svemired.workers.dev/">Open the live study</a>
+    </div>
+  </div>
+</section>
 
-renderPitches({});
-loadAll();
-setInterval(loadAll, 60000);
-</script>
+<section id="founder" aria-labelledby="founder-h">
+  <p class="eyebrow">Founder record</p>
+  <h2 id="founder-h">Two small businesses, with the sizes and the endings</h2>
+  <div class="rows">
+    <div class="row">
+      <div class="when">Nov 2018 – Jul 2024<br>Hyderabad, India</div>
+      <div>
+        <h3>Rohini Infratech · Founder &amp; CEO</h3>
+        <p>I ran a rail signal and telecom contractor for six years. We won 11 government tenders worth about $360K in total, with projects from $20K to $100K. The first contract lost money because I underpriced it, so I rebuilt pricing on full landed cost. After COVID, material costs rose while my contracts were fixed-price, and the later projects were expensive to finish. I finished every contract I had signed, stopped bidding at those economics, and closed the firm in July 2024.</p>
+        <p>Over the six years it lost money overall. It is where I learned pricing, working capital and what fixed-price risk does to a small company, and it is why I went for the MBA.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Apr 2021 – Feb 2022<br>Hyderabad, India</div>
+      <div>
+        <h3>Finom Foods · Founder</h3>
+        <p>I started a multi-brand cloud kitchen in 2021 and grew it to 250 to 300 orders a day. I put in about 15 lakh rupees (roughly $20,000). Swiggy wanted the kitchen exclusively and bought it for 35 lakh ten months after launch, about 120% after costs. It was a small exit and a very good deal for its size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="background" aria-labelledby="bg-h">
+  <p class="eyebrow">Background</p>
+  <h2 id="bg-h">Experience, education and tools</h2>
+  <div class="rows">
+    <div class="row"><div class="when">Apr 2025 – May 2026<br>College Park, MD</div><div>
+      <h3>Mayer Fund · Equity Research Analyst, Industrials &amp; Materials</h3>
+      <p>Student-managed fund, $9.8M, at the University of Maryland. Built three-statement models with segment drivers, DCF and comps, and pitched four calls to a 10-member investment committee. A student role held during the MBA, not full-time employment.</p></div></div>
+    <div class="row"><div class="when">Jan 2025 – May 2026<br>College Park, MD</div><div>
+      <h3>Robert H. Smith School of Business · Graduate Teaching Assistant, Corporate Finance</h3>
+      <p>Graduate assistantship held during the MBA. Led recitations and office hours on valuation and corporate finance.</p></div></div>
+    <div class="row"><div class="when">Jun 2025 – Aug 2025<br>Rockville, MD</div><div>
+      <h3>Omega 3 Superfoods · MBA Intern, Strategy &amp; Operations</h3>
+      <p>Built a five-person wellness brand's first sales team: hired eight offshore staff, wrote the operating procedures and targets, and chose the payroll and hiring platforms.</p></div></div>
+    <div class="row"><div class="when">Feb 2017 – Jul 2018<br>Hyderabad, India</div><div>
+      <h3>Mitsubishi Elevator India · Junior Engineer</h3>
+      <p>Tracked cost, schedule and progress on a large residential elevator project; delivered 32 units in a year against a target of about 20.</p></div></div>
+    <div class="row"><div class="when">Aug 2024 – May 2026</div><div>
+      <h3>University of Maryland, Robert H. Smith School of Business · MBA</h3>
+      <p>GPA 3.68. Smith Fellowship (merit-based). Winner of two MBA case competitions.</p></div></div>
+    <div class="row"><div class="when">2012 – 2016</div><div>
+      <h3>Anurag University · B.Tech, Mechanical Engineering</h3></div></div>
+    <div class="row"><div class="when">Tools</div><div>
+      <p style="margin:0;color:var(--ink)">Excel (advanced), Power BI, SQL (working level), Python with AI assistance, Bloomberg. Claude (agent skills, Claude in Excel).</p></div></div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <p class="eyebrow">Contact</p>
+  <h2 id="contact-h">Get in touch</h2>
+  <p class="lede">Open to full-time roles. The quickest way to reach me is email.</p>
+  <div class="actions">
+    <a class="btn primary" href="mailto:svemired@umd.edu">svemired@umd.edu</a>
+    <a class="btn" href="https://www.linkedin.com/in/sravanvemireddy/">LinkedIn</a>
+    <a class="btn" href="Sravan_Vemireddy_Resume.pdf">Resume <em>PDF · 56 KB</em></a>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Sravan Kumar Reddy Vemireddy · MBA 2026, University of Maryland, Robert H. Smith School of Business · <a href="https://www.linkedin.com/in/sravanvemireddy/">LinkedIn</a> · <a href="mailto:svemired@umd.edu">svemired@umd.edu</a></p>
+    <p>Everything here is educational work and not investment advice. Returns shown for stock pitches are hypothetical: they track a price since the pitch date and are not a traded position.</p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

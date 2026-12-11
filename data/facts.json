@@ -1,0 +1,95 @@
+{
+  "_note": "One set of facts for the site, the resume and LinkedIn. Source: POSITIONING.md section 8 (final v4, 2026-12-11), confirmed by the owner. Change a fact here first, then on the pages; the tests compare them.",
+  "name": "Sravan Vemireddy",
+  "header": "Finance analyst who builds with AI. Former founder. MBA, UMD Smith.",
+  "oneLine": "I ran two small businesses and owned their numbers; now I build financial models and the AI tools that build and check them.",
+  "linkedin": "https://www.linkedin.com/in/sravanvemireddy/",
+  "email": "svemired@umd.edu",
+  "resume": "Sravan_Vemireddy_Resume.pdf",
+  "availability": "Open to full-time roles",
+  "roles": [
+    {
+      "org": "Mayer Fund",
+      "title": "Equity Research Analyst, Industrials & Materials",
+      "dates": "Apr 2025 – May 2026",
+      "label": "student-managed"
+    },
+    {
+      "org": "Robert H. Smith School of Business",
+      "title": "Graduate Teaching Assistant, Corporate Finance",
+      "dates": "Jan 2025 – May 2026",
+      "label": "graduate assistantship"
+    },
+    {
+      "org": "Omega 3 Superfoods",
+      "title": "MBA Intern, Strategy & Operations",
+      "dates": "Jun 2025 – Aug 2025"
+    },
+    {
+      "org": "Rohini Infratech",
+      "title": "Founder & CEO",
+      "dates": "Nov 2018 – Jul 2024"
+    },
+    {
+      "org": "Finom Foods",
+      "title": "Founder",
+      "dates": "Apr 2021 – Feb 2022"
+    },
+    {
+      "org": "Mitsubishi Elevator India",
+      "title": "Junior Engineer",
+      "dates": "Feb 2017 – Jul 2018"
+    }
+  ],
+  "education": [
+    {
+      "school": "University of Maryland, Robert H. Smith School of Business",
+      "degree": "MBA",
+      "dates": "Aug 2024 – May 2026",
+      "gpa": "3.68"
+    },
+    {
+      "school": "Anurag University",
+      "degree": "B.Tech, Mechanical Engineering",
+      "dates": "2012 – 2016"
+    }
+  ],
+  "numbers": [
+    "$9.8M",
+    "49.96%",
+    "23.42%",
+    "26.5 points",
+    "6.90%",
+    "15.84%",
+    "$360K",
+    "15 lakh",
+    "35 lakh"
+  ],
+  "banned": [
+    "alpha",
+    "$6M",
+    "50+ workforce",
+    "$600K",
+    "7+ years",
+    "institutional fund",
+    "Summer 2026",
+    "sravan-vemireddy"
+  ],
+  "founderRecord": {
+    "_source": "Stated by the owner on 2026-12-11 and recorded in the positioning notes (section 6).",
+    "rohini": [
+      "11 government tenders",
+      "about $360K in total",
+      "projects from $20K to $100K",
+      "closed the firm in July 2024",
+      "lost money overall"
+    ],
+    "finom": [
+      "about 15 lakh rupees (roughly $20,000)",
+      "35 lakh",
+      "ten months after launch",
+      "about 120% after costs",
+      "250 to 300 orders a day"
+    ]
+  }
+}
