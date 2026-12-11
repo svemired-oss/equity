@@ -24,7 +24,7 @@ Live at https://svemired-oss.github.io/equity/ . Plain HTML, CSS and JavaScript.
 
 **Edit a pitch.** Change the wording in its page under `pitches/`. If the price or target changes, also change `data/pitches.json` and the matching row in `index.html`.
 
-**Replace a workbook.** Save the new `.xlsx` over the old one, then run `python tools/extract_models.py`. Update the four figures in the pitch page's "Model at a glance" panel (the tests tell you which ones no longer match).
+**Replace a workbook.** Before saving, type the valuation date into `Cover!E11` and `DCF!G3` as a plain date. Do not use `=TODAY()`: it makes Excel revalue the model every day, so the page would stop matching the file (a test checks this). Save the new `.xlsx` over the old one, then run `python tools/extract_models.py`. Update the four figures in the pitch page's "Model at a glance" panel (the tests tell you which ones no longer match).
 
 **Add a pitch.** Add an entry to `data/pitches.json`, add its cells to `tools/extract_models.py`, copy a page in `pitches/`, add a row on the home page, and add the page to the list in `tests/helpers.js`.
 

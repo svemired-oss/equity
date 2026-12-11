@@ -11,7 +11,8 @@
       "target": 424.27,
       "page": "pitches/gd.html",
       "report": "GD pitch report.pdf",
-      "model": "GD V4.xlsx"
+      "model": "GD V4.xlsx",
+      "targetSource": "They are stated in the pitch report below."
     },
     {
       "ticker": "FDX",
@@ -28,7 +29,9 @@
         "ticker": "FDXF",
         "ratio": 0.5,
         "exDate": "2026-06-01"
-      }
+      },
+      "targetSource": "They are from the pitch report presented to the investment committee in October 2025, which is not published here while it is being revised.",
+      "fundNote": "The fund's own position was bought on Oct 30, 2025 at $251.08, and its report for Mar 31, 2026 shows that position up 41.86%; the return at the top of this page instead runs from the pitch date to the latest saved price."
     },
     {
       "ticker": "NEM",
@@ -40,7 +43,8 @@
       "target": 114.21,
       "page": "pitches/nem.html",
       "report": null,
-      "model": "Newmont mining NV.xlsx"
+      "model": "Newmont mining NV.xlsx",
+      "targetSource": "The target equals the workbook's value 12 months after its valuation date."
     },
     {
       "ticker": "ECL",
@@ -52,7 +56,8 @@
       "target": 152.11,
       "page": "pitches/ecl.html",
       "report": null,
-      "model": "ecolab dcf final.xlsx"
+      "model": "ecolab dcf final.xlsx",
+      "targetSource": "They are from the pitch report presented to the investment committee in October 2025, which is not published here while it is being revised."
     }
   ]
 }

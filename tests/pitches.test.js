@@ -2,6 +2,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 const { read, json, text, ROOT } = require('./helpers');
 const site = require('../assets/site.js');
 const pitches = json('data/pitches.json').pitches;
@@ -39,7 +41,7 @@ test('AT2.4: pages with returns show as-of, hypothetical, not investment advice 
   for (const page of ['index.html', ...pitches.map((p) => p.page)]) {
     const h = read(page), t = text(h);
     assert.ok(h.includes('data-asof'), page);
-    for (const s of ['hypothetical', 'not investment advice', 'Entry is at the pitch-date price', 'Dividends are excluded', 'return is inverted', 'FDX + 0.5 × FDXF'])
+    for (const s of ['hypothetical', 'not investment advice', 'Entry is at the closing price on the pitch date', 'Dividends are excluded', 'return is inverted', 'FDX + 0.5 × FDXF'])
       assert.ok(t.includes(s), `${page}: ${s}`);
   }
 });
@@ -75,4 +77,37 @@ test('the saved price file has every ticker the pitches need', () => {
     assert.ok(prices.prices[p.ticker] > 0, p.ticker);
     if (p.spinoff) assert.ok(prices.prices[p.spinoff.ticker] > 0, p.spinoff.ticker);
   }
+});
+
+// A workbook that uses TODAY() or NOW() changes its valuation every time it is opened,
+// so the figures on the page would stop matching the file a visitor downloads.
+const zlib = require('node:zlib');
+function zipEntries(file) {
+  const buf = fs.readFileSync(path.join(ROOT, file));
+  let end = buf.length - 22;
+  while (end >= 0 && buf.readUInt32LE(end) !== 0x06054b50) end--;
+  let pos = buf.readUInt32LE(end + 16);
+  const out = {};
+  for (let n = buf.readUInt16LE(end + 10); n > 0; n--) {
+    const method = buf.readUInt16LE(pos + 10), size = buf.readUInt32LE(pos + 20);
+    const nameLen = buf.readUInt16LE(pos + 28), extraLen = buf.readUInt16LE(pos + 30), commentLen = buf.readUInt16LE(pos + 32);
+    const local = buf.readUInt32LE(pos + 42), name = buf.toString('utf8', pos + 46, pos + 46 + nameLen);
+    const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+    const raw = buf.subarray(start, start + size);
+    out[name] = () => (method === 0 ? raw : zlib.inflateRawSync(raw)).toString('utf8');
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+test('no pitch workbook uses TODAY() or NOW(), so its valuation date is fixed', () => {
+  for (const p of json('data/pitches.json').pitches) {
+    const entries = zipEntries(p.model);
+    const sheets = Object.keys(entries).filter((n) => n.startsWith('xl/worksheets/sheet'));
+    assert.ok(sheets.length > 0, p.model + ' has sheets');
+    for (const s of sheets) assert.ok(!/<f[^>]*>[^<]*\b(TODAY|NOW)\(\)/i.test(entries[s]()), p.model + ' ' + s + ' has a date that changes daily');
+  }
+});
+test('the price job asks GitHub Pages to rebuild after saving prices', () => {
+  const wf = read('.github/workflows/prices.yml');
+  assert.ok(/pages:\s*write/.test(wf) && wf.includes('/pages/builds'));
 });

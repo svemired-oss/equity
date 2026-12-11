@@ -33,6 +33,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .site-nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); }
 .site-foot { border-top: 1px solid var(--line); margin-top: 72px; padding: 28px 0 44px; color: var(--muted); font-size: 14.5px; }
 .site-foot p { margin: 0 0 8px; }
+.site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
 h1 { font-size: clamp(30px, 6vw, 46px); letter-spacing: -0.01em; }
@@ -105,6 +106,7 @@ td.num, th.num { text-align: right; }
 .kpis dt { font-size: 13px; color: var(--muted); }
 .kpis dd { margin: 0; font: 600 22px/1.3 var(--serif); }
 .chart svg { width: 100%; height: auto; display: block; }
+.only-phone { display: none; }
 .chart text { font: 11px var(--sans); fill: var(--muted); }
 .legend { display: flex; gap: 16px; font-size: 13.5px; color: var(--muted); margin-top: 6px; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
@@ -122,6 +124,20 @@ figure { margin: 18px 0; } figcaption { font-size: 14px; color: var(--muted); ma
   .stats, .kpis { grid-template-columns: repeat(2, 1fr); }
   .row { grid-template-columns: 1fr; }
   section { padding-top: 44px; }
+  /* Phone tables: tighter cells so the last column stays in view. */
+  table { font-size: 14px; }
+  th, td { padding: 8px 6px; }
+  th { font-size: 12px; }
+  /* Tables with a long last column: that column moves to its own line under the numbers. */
+  table.stack thead th:last-child { display: none; }
+  table.stack tr { display: grid; grid-template-columns: 1fr auto auto; }
+  table.stack td:last-child { grid-column: 1 / -1; border-top: 0; padding-top: 0; color: var(--muted); }
+  table.stack td:not(:last-child) { border-bottom: 0; }
+  /* The revenue chart keeps a readable size and scrolls sideways inside its own box. */
+  .only-phone { display: block; }
+  .chart { overflow-x: auto; }
+  .chart svg { min-width: 600px; }
+  .chart text { font-size: 12px; }
 }
 @media print { .site-nav, .actions, .downloads { display: none; } }
 

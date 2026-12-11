@@ -12,12 +12,12 @@ test('AT1.1: name, header, story line, three proof points, resume, LinkedIn and 
   const h = text(hero);
   assert.ok(h.includes(facts.name)); assert.ok(h.includes(facts.header)); assert.ok(h.includes(facts.oneLine));
   assert.strictEqual((hero.match(/<li>/g) || []).length, 3);
-  for (const s of ['3 of 3', '6 years', '1 small exit']) assert.ok(h.includes(s), s);
+  for (const s of ['3 of 3', 'Nearly 6 years', '1 small exit']) assert.ok(h.includes(s), s);
   assert.ok(hero.includes(facts.resume) && hero.includes(facts.linkedin) && hero.includes('mailto:' + facts.email));
 });
 
-test('AT1.2: sections in order: skill, calls, weather, founder record, background, contact', () => {
-  const order = ['id="work"', 'id="calls"', 'id="weather"', 'id="founder"', 'id="background"', 'id="contact"'].map((s) => html.indexOf(s));
+test('AT1.2: sections in order: skill, founder record, calls, weather, background, contact', () => {
+  const order = ['id="work"', 'id="founder"', 'id="calls"', 'id="weather"', 'id="background"', 'id="contact"'].map((s) => html.indexOf(s));
   assert.ok(order.every((n) => n > 0));
   assert.deepStrictEqual([...order].sort((a, b) => a - b), order);
 });

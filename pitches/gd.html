@@ -25,9 +25,9 @@
     <a class="brand" href="../index.html">Sravan Vemireddy</a>
     <nav class="site-nav" aria-label="Main">
       <a href="../index.html#work">AI skill</a>
+      <a href="../index.html#founder">Founder record</a>
       <a href="../index.html#calls">Investment calls</a>
       <a href="../index.html#weather">Weather study</a>
-      <a href="../index.html#founder">Founder record</a>
       <a href="../index.html#background">Background</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
@@ -58,7 +58,7 @@
 
 <section aria-labelledby="mo">
   <h2 id="mo">Model at a glance</h2>
-  <p class="section-intro">These figures are read straight from the Excel workbook by a script, so they match the file you can download. The workbook was last valued on <span data-m="valuationDate">Mar 30, 2026</span> with its scenario switches on the base case.</p>
+  <p class="section-intro">These figures are read straight from the Excel workbook by a script, so they match the file you can download. The valuation date in the workbook is fixed at <span data-m="valuationDate">Mar 30, 2026</span> with its scenario switches on the base case.</p>
   <div class="panel" data-model="GD">
     <dl class="kpis">
       <div><dt>Value per share at valuation date</dt><dd data-m="valuePerShare">$388.20</dd></div>
@@ -67,14 +67,15 @@
       <div><dt>Terminal growth</dt><dd data-m="terminalGrowth">2.5%</dd></div>
     </dl>
     <h3 style="font-size:17px;margin-bottom:8px">Revenue by year, $ billions</h3>
-    <div class="chart" data-m="chart"><p class="small muted">The chart needs JavaScript. The figures are in the workbook's income statement.</p></div>
+    <p class="small muted only-phone" style="margin:0 0 6px">Swipe the chart sideways to see the forecast years.</p>
+    <div class="chart" data-m="chart" tabindex="0" role="region" aria-label="Revenue chart"><p class="small muted">The chart needs JavaScript. The figures are in the workbook's income statement.</p></div>
     <div class="legend"><span><i style="background:#14213d"></i>Reported</span><span><i style="background:#c9b26a"></i>Forecast (E)</span><span data-m="fiscalNote">Calendar years</span></div>
     <p class="small muted" style="margin:14px 0 0">Share price used in the workbook: <span data-m="priceInModel">$340.71</span>. Method: free cash flow to equity, discounted at a CAPM cost of equity blended from forward, historical and comparable betas. The workbook's Cover sheet has bull, base and bear switches for 6 drivers; open it in Excel to flip them.</p>
   </div>
-  <p class="note"><b>Where the figures come from.</b> The pitch price ($347.37) and 12-month target ($424.27) at the top are the figures recorded for the pitch. The panel shows the workbook as it was last saved, on the date above, so its figures can differ from the pitch-day figures.</p>
+  <p class="note"><b>Where the figures come from.</b> The pitch price ($347.37) and 12-month target ($424.27) at the top are the figures recorded for the pitch. They are stated in the pitch report below.  The panel shows the workbook as it was last saved, on the date above, so its figures can differ from the pitch-day figures.</p>
   <div class="downloads">
     <a class="btn primary" href="../GD%20pitch%20report.pdf">Report <em>PDF · 765 KB</em></a>
-    <a class="btn" href="../GD%20V4.xlsx">Model <em>XLSX · 164 KB</em></a>
+    <a class="btn" href="../GD%20V4.xlsx">Model <em>XLSX · 138 KB</em></a>
   </div>
 </section>
 
@@ -83,7 +84,7 @@
   <ul class="steps">
     <li>Budget and appropriations timing: a delayed federal budget or a continuing resolution can move funding and awards.</li><li>Backlog conversion: backlog is not revenue, and the unfunded part depends on future budgets.</li><li>Supplier and shipbuilding execution, including delay risk in the Gulfstream supply chain.</li>
   </ul>
-  <p class="note"><b>How returns are worked out.</b> Each return is hypothetical: it compares the latest saved closing price with the price on the pitch date and is not a traded position. Entry is at the pitch-date price. Dividends are excluded. A SELL gains when the price falls, so its return is inverted. FedEx is spin-adjusted: holders received one FedEx Freight (FDXF) share for every two FedEx shares in June 2026, so its value is FDX + 0.5 × FDXF against the pre-spin pitch price. <span data-asof>Prices are loaded from a saved file.</span> This is educational work and not investment advice.</p>
+  <p class="note"><b>How returns are worked out.</b> Each return is hypothetical: it compares the latest saved closing price with the price on the pitch date and is not a traded position. Entry is at the closing price on the pitch date, or the last close before it when the pitch date was not a trading day. Dividends are excluded. A SELL gains when the price falls, so its return is inverted. FedEx is spin-adjusted: holders received one FedEx Freight (FDXF) share for every two FedEx shares in June 2026, so its value is FDX + 0.5 × FDXF against the pre-spin pitch price. <span data-asof>Prices are loaded from a saved file.</span> This is educational work and not investment advice.</p>
 </section>
 
 </main>
