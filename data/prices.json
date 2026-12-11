@@ -1,5 +1,11 @@
 {
   "asOf": "2026-12-10",
   "source": "Finnhub, last close",
-  "prices": {"GD": 377.08, "FDX": 300.02, "FDXF": 117.9, "NEM": 107.53, "ECL": 300}
+  "prices": {
+    "GD": 377.08,
+    "FDX": 300.02,
+    "FDXF": 117.9,
+    "NEM": 107.53,
+    "ECL": 300
+  }
 }
