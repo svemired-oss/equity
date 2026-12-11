@@ -26,10 +26,11 @@ test('AT2.2: each pitch page shows the model figures from models.json', () => {
   }
 });
 
-test('AT2.3: each pitch page links its report and model', () => {
+test('AT2.3: each pitch page links its model, and its report where one is published', () => {
   for (const p of pitches) {
     const h = read(p.page);
-    assert.ok(h.includes('../' + p.report.replace(/ /g, '%20')), p.report);
+    if (p.report) assert.ok(h.includes('../' + p.report.replace(/ /g, '%20')), p.report);
+    else assert.ok(!/\.pdf"/.test(h), p.page + ' should not link a report');
     assert.ok(h.includes('../' + p.model.replace(/ /g, '%20')), p.model);
   }
 });

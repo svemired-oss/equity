@@ -1,10 +1,58 @@
 {
-  "_note": "The four calls pitched to the Mayer Fund investment committee (a student-managed fund). pitchPrice and target are the figures published with each pitch. To add a pitch: add an entry here, add its ticker to tools/fetch_prices.mjs, copy a page in pitches/, and add a row on the home page.",
+  "_note": "The four calls pitched to the Mayer Fund investment committee (a student-managed fund). pitchPrice and target are the figures published with each pitch. To add a pitch: add an entry here, add its ticker to tools/fetch_prices.mjs, copy a page in pitches/, and add a row on the home page. report is null where the written report is being revised; the page then offers the model only.",
   "pitches": [
-    {"ticker": "GD", "company": "General Dynamics", "sector": "Industrials", "call": "BUY", "date": "2026-03-21", "pitchPrice": 347.37, "target": 424.27, "page": "pitches/gd.html", "report": "GD pitch report.pdf", "model": "GD V4.xlsx"},
-    {"ticker": "FDX", "company": "FedEx", "sector": "Industrials", "call": "BUY", "date": "2025-10-10", "pitchPrice": 249.31, "target": 300.03, "page": "pitches/fdx.html", "report": "Fedex pitch report.pdf", "model": "FedEx final.xlsx",
-     "spinoff": {"ticker": "FDXF", "ratio": 0.5, "exDate": "2026-06-01"}},
-    {"ticker": "NEM", "company": "Newmont", "sector": "Materials", "call": "BUY", "date": "2026-02-10", "pitchPrice": 101.15, "target": 114.21, "page": "pitches/nem.html", "report": "NEM pitch report.pdf", "model": "Newmont mining NV.xlsx"},
-    {"ticker": "ECL", "company": "Ecolab", "sector": "Materials", "call": "SELL", "date": "2025-10-21", "pitchPrice": 280.06, "target": 152.11, "page": "pitches/ecl.html", "report": "Ecolab pitch.pdf", "model": "ecolab dcf final.xlsx"}
+    {
+      "ticker": "GD",
+      "company": "General Dynamics",
+      "sector": "Industrials",
+      "call": "BUY",
+      "date": "2026-03-21",
+      "pitchPrice": 347.37,
+      "target": 424.27,
+      "page": "pitches/gd.html",
+      "report": "GD pitch report.pdf",
+      "model": "GD V4.xlsx"
+    },
+    {
+      "ticker": "FDX",
+      "company": "FedEx",
+      "sector": "Industrials",
+      "call": "BUY",
+      "date": "2025-10-10",
+      "pitchPrice": 249.31,
+      "target": 291.42,
+      "page": "pitches/fdx.html",
+      "report": null,
+      "model": "FedEx final.xlsx",
+      "spinoff": {
+        "ticker": "FDXF",
+        "ratio": 0.5,
+        "exDate": "2026-06-01"
+      }
+    },
+    {
+      "ticker": "NEM",
+      "company": "Newmont",
+      "sector": "Materials",
+      "call": "BUY",
+      "date": "2026-02-10",
+      "pitchPrice": 101.15,
+      "target": 114.21,
+      "page": "pitches/nem.html",
+      "report": null,
+      "model": "Newmont mining NV.xlsx"
+    },
+    {
+      "ticker": "ECL",
+      "company": "Ecolab",
+      "sector": "Materials",
+      "call": "SELL",
+      "date": "2025-10-21",
+      "pitchPrice": 280.06,
+      "target": 152.11,
+      "page": "pitches/ecl.html",
+      "report": null,
+      "model": "ecolab dcf final.xlsx"
+    }
   ]
 }

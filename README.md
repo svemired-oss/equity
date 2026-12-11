@@ -18,7 +18,7 @@ Live at https://svemired-oss.github.io/equity/ . Plain HTML, CSS and JavaScript.
 
 ## Common jobs
 
-**Update the resume.** Replace `Sravan_Vemireddy_Resume.pdf` with the new file, keeping the same name. If its size changed, update the "PDF · 56 KB" text on `index.html` (two places).
+**Update the resume.** Replace `Sravan_Vemireddy_Resume.pdf` with the new file, keeping the same name. If its size changed, update the "PDF · 57 KB" size text on `index.html` (two places).
 
 **Change a fact** (a title, a date, the GPA). Change it in `data/facts.json` first, then in `index.html`. The tests fail if the two disagree.
 
