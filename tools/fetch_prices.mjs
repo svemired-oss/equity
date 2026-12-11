@@ -12,17 +12,27 @@ const tickers = new Set();
 for (const p of pitches) { tickers.add(p.ticker); if (p.spinoff) tickers.add(p.spinoff.ticker); }
 
 const prices = {};
-let latest = 0;
+const DAY = 86400;
+let newest = 0, oldest = Infinity;
 for (const t of tickers) {
   const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${t}`, { headers: { 'X-Finnhub-Token': key } });
   if (!res.ok) { console.error(`${t}: HTTP ${res.status}`); process.exit(1); }
   const q = await res.json();
   const price = q.c || q.pc;              // current or previous close
   if (!(price > 0)) { console.error(`${t}: no price returned`); process.exit(1); }
+  if (!(q.t > 0)) { console.error(`${t}: the quote has no time`); process.exit(1); }
   prices[t] = price;
-  if (q.t > latest) latest = q.t;         // time of the quote, in seconds
+  if (q.t > newest) newest = q.t;         // time of the quote, in seconds
+  if (q.t < oldest) oldest = q.t;
+}
+// Every price must be from the same recent session. If one ticker's quote is days older
+// than the rest, stop: saving it under the newest date would mislabel an old price.
+if (newest - oldest > 2 * DAY) {
+  console.error('quotes are from different days; keeping the old file', { newest, oldest });
+  process.exit(1);
 }
 // If any ticker fails, the script stops above and the old file is kept.
-const asOf = new Date((latest || Date.now() / 1000) * 1000).toISOString().slice(0, 10);
+// The file is dated by the OLDEST quote, so the date never claims more than the data.
+const asOf = new Date(oldest * 1000).toISOString().slice(0, 10);
 writeFileSync('data/prices.json', JSON.stringify({ asOf, source: 'Finnhub, last close', prices }, null, 2) + '\n');
 console.log('wrote data/prices.json as of', asOf, prices);

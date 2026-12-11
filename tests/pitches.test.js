@@ -41,16 +41,16 @@ test('AT2.4: pages with returns show as-of, hypothetical, not investment advice 
   for (const page of ['index.html', ...pitches.map((p) => p.page)]) {
     const h = read(page), t = text(h);
     assert.ok(h.includes('data-asof'), page);
-    for (const s of ['hypothetical', 'not investment advice', 'Entry is at the closing price on the pitch date', 'Dividends are excluded', 'return is inverted', 'FDX + 0.5 × FDXF'])
+    for (const s of ['hypothetical', 'not investment advice', 'entry is the fund\'s own purchase date and price', 'Dividends are excluded', 'return is inverted', 'FDX + 0.5 × FDXF'])
       assert.ok(t.includes(s), `${page}: ${s}`);
   }
 });
 
-test('AT2.5: FedEx return is FDX + 0.5 x FDXF against the pre-spin pitch price', () => {
+test('AT2.5: FedEx return is FDX + 0.5 x FDXF against the pre-spin entry price', () => {
   const fdx = pitches.find((p) => p.ticker === 'FDX');
   const r = site.pitchReturn(fdx, { FDX: 300, FDXF: 100 });
   assert.strictEqual(r.value, 350);
-  assert.ok(Math.abs(r.ret - (350 - 249.31) / 249.31 * 100) < 1e-9);
+  assert.ok(Math.abs(r.ret - (350 - 251.08) / 251.08 * 100) < 1e-9);
   assert.strictEqual(site.pitchReturn(fdx, { FDX: 300 }), null, 'no FDXF price means no return shown');
   assert.ok(text(read('pitches/fdx.html')).includes('FDX + 0.5 × FDXF'));
 });
@@ -110,4 +110,17 @@ test('no pitch workbook uses TODAY() or NOW(), so its valuation date is fixed', 
 test('the price job asks GitHub Pages to rebuild after saving prices', () => {
   const wf = read('.github/workflows/prices.yml');
   assert.ok(/pages:\s*write/.test(wf) && wf.includes('/pages/builds'));
+});
+
+// The three buys are measured from the fund's documented purchases; these figures are the
+// Date Acquired and Base Price columns of the fund performance report in this repo.
+test('entry dates and prices match the fund report for the buys, and the SELL uses its pitch-date close', () => {
+  const want = { GD: ['2026-03-31', 344.27, 'fund'], FDX: ['2025-10-30', 251.08, 'fund'], NEM: ['2026-03-26', 100.15, 'fund'], ECL: ['2025-10-21', 278.19, 'pitch'] };
+  for (const p of pitches) {
+    assert.deepStrictEqual([p.entryDate, p.entryPrice, p.entryBasis], want[p.ticker], p.ticker);
+    assert.strictEqual(p.call === 'SELL' ? 'pitch' : 'fund', p.entryBasis, p.ticker + ' basis');
+    const page = text(read(p.page));
+    assert.ok(page.includes('$' + p.entryPrice.toFixed(2)), p.ticker + ' entry price on its page');
+    assert.ok(page.includes(p.entryBasis === 'fund' ? 'Fund bought' : 'Pitched'), p.ticker + ' entry wording');
+  }
 });

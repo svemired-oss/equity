@@ -23,7 +23,7 @@
   // Return since pitch, in percent. Entry at the pitch-date price, dividends
   // excluded. A SELL gains when the price falls. FedEx holders received one
   // FDXF share per two FDX shares in June 2026, so the like-for-like value is
-  // FDX + 0.5 x FDXF against the pre-spin pitch price.
+  // FDX + 0.5 x FDXF against the pre-spin entry price.
   function pitchReturn(p, prices) {
     var live = prices[p.ticker];
     if (typeof live !== 'number' || !(live > 0)) return null;
@@ -32,7 +32,7 @@
       if (typeof spin !== 'number' || !(spin > 0)) return null;
       live = live + p.spinoff.ratio * spin;
     }
-    var raw = (live - p.pitchPrice) / p.pitchPrice * 100;
+    var raw = (live - p.entryPrice) / p.entryPrice * 100;
     return { value: live, ret: p.call === 'SELL' ? -raw : raw };
   }
   function isStale(asOf, today) {

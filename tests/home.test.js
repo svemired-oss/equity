@@ -26,7 +26,7 @@ test('AT1.4, AT2.1: pitch names, calls, dates, prices, targets and links are in 
   for (const p of pitches) {
     assert.ok(t.includes(p.company), p.company);
     assert.ok(html.includes(`href="${p.page}"`), p.page);
-    assert.ok(t.includes('$' + p.pitchPrice.toFixed(2)) && t.includes('$' + p.target.toFixed(2)), p.ticker + ' prices');
+    assert.ok(t.includes('$' + p.entryPrice.toFixed(2)) && t.includes('$' + p.target.toFixed(2)), p.ticker + ' prices');
     assert.ok(html.includes(`data-latest="${p.ticker}"`) && html.includes(`data-return="${p.ticker}"`));
   }
   assert.ok(t.includes('BUY') && t.includes('SELL'));

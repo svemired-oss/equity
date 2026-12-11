@@ -11,7 +11,7 @@ Live at https://svemired-oss.github.io/equity/ . Plain HTML, CSS and JavaScript.
 | `projects/` | The two case studies |
 | `assets/site.css`, `assets/site.js` | The one stylesheet and the one script |
 | `data/facts.json` | Titles, dates and numbers that must match the resume and LinkedIn |
-| `data/pitches.json` | The four pitches: call, date, pitch price, target |
+| `data/pitches.json` | The four pitches: call, entry date and price (the fund's purchase for a buy), target |
 | `data/models.json` | Figures read from the Excel workbooks. Written by a script; do not edit by hand |
 | `data/prices.json` | Latest closing prices, refreshed once per trading day by GitHub Actions |
 | `tools/`, `tests/` | The scripts and the checks |

@@ -1,26 +1,28 @@
 {
-  "_note": "The four calls pitched to the Mayer Fund investment committee (a student-managed fund). pitchPrice and target are the figures published with each pitch. To add a pitch: add an entry here, add its ticker to tools/fetch_prices.mjs, copy a page in pitches/, and add a row on the home page. report is null where the written report is being revised; the page then offers the model only.",
+  "_note": "The four calls pitched to the Mayer Fund investment committee (a student-managed fund). entryDate and entryPrice are where each return starts. entryBasis 'fund' means the fund's own purchase date and price (Date Acquired and Base Price in the fund performance report). entryBasis 'pitch' means the closing price on the pitch date, used for a SELL that has no purchase. target is the 12-month target; targetSource says where it comes from. To add a pitch: add an entry here, add its ticker to tools/fetch_prices.mjs, copy a page in pitches/, and add a row on the home page. report is null where the written report is being revised; the page then offers the model only.",
   "pitches": [
     {
       "ticker": "GD",
       "company": "General Dynamics",
       "sector": "Industrials",
       "call": "BUY",
-      "date": "2026-03-21",
-      "pitchPrice": 347.37,
+      "entryDate": "2026-03-31",
+      "entryPrice": 344.27,
+      "entryBasis": "fund",
       "target": 424.27,
       "page": "pitches/gd.html",
       "report": "GD pitch report.pdf",
       "model": "GD V4.xlsx",
-      "targetSource": "They are stated in the pitch report below."
+      "targetSource": "The target is stated in the pitch report below."
     },
     {
       "ticker": "FDX",
       "company": "FedEx",
       "sector": "Industrials",
       "call": "BUY",
-      "date": "2025-10-10",
-      "pitchPrice": 249.31,
+      "entryDate": "2025-10-30",
+      "entryPrice": 251.08,
+      "entryBasis": "fund",
       "target": 291.42,
       "page": "pitches/fdx.html",
       "report": null,
@@ -30,16 +32,17 @@
         "ratio": 0.5,
         "exDate": "2026-06-01"
       },
-      "targetSource": "They are from the pitch report presented to the investment committee in October 2025, which is not published here while it is being revised.",
-      "fundNote": "The fund's own position was bought on Oct 30, 2025 at $251.08, and its report for Mar 31, 2026 shows that position up 41.86%; the return at the top of this page instead runs from the pitch date to the latest saved price."
+      "targetSource": "The target is from the pitch report presented to the investment committee in October 2025, which is not published here while it is being revised.",
+      "fundNote": "The fund's report for Mar 31, 2026 shows this position up 41.86% at that date."
     },
     {
       "ticker": "NEM",
       "company": "Newmont",
       "sector": "Materials",
       "call": "BUY",
-      "date": "2026-02-10",
-      "pitchPrice": 101.15,
+      "entryDate": "2026-03-26",
+      "entryPrice": 100.15,
+      "entryBasis": "fund",
       "target": 114.21,
       "page": "pitches/nem.html",
       "report": null,
@@ -51,13 +54,14 @@
       "company": "Ecolab",
       "sector": "Materials",
       "call": "SELL",
-      "date": "2025-10-21",
-      "pitchPrice": 280.06,
+      "entryDate": "2025-10-21",
+      "entryPrice": 278.19,
+      "entryBasis": "pitch",
       "target": 152.11,
       "page": "pitches/ecl.html",
       "report": null,
       "model": "ecolab dcf final.xlsx",
-      "targetSource": "They are from the pitch report presented to the investment committee in October 2025, which is not published here while it is being revised."
+      "targetSource": "The target is from the pitch report presented to the investment committee in October 2025, which is not published here while it is being revised."
     }
   ]
 }
