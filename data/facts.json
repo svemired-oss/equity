@@ -1,10 +1,10 @@
 {
-  "_note": "One set of facts for the site, the resume and LinkedIn. Source: POSITIONING.md section 8 (final v4, 2026-12-11), confirmed by the owner. Change a fact here first, then on the pages; the tests compare them.",
+  "_note": "Source for portfolio titles and dates. Keep the Mayer Fund and teaching assistantship under the Smith MBA.",
   "name": "Sravan Vemireddy",
   "header": "Finance analyst who builds with AI. Former founder. MBA, UMD Smith.",
   "headline": "Finance analyst who builds with AI.",
   "subline": "Former founder · MBA 2026, University of Maryland Smith",
-  "oneLine": "I ran two small businesses and owned their numbers; now I build financial models and the AI tools that build and check them.",
+  "oneLine": "I priced railway contracts and ran a cloud kitchen before my MBA. Now I build financial models and AI tools that check them against company filings.",
   "linkedin": "https://www.linkedin.com/in/sravanvemireddy/",
   "email": "svemired@umd.edu",
   "resume": "Sravan_Vemireddy_Resume.pdf",
@@ -23,39 +23,32 @@
       "more": "See how it is tested"
     },
     {
-      "figure": "Nearly 6 years",
-      "text": "running my own firm, plus one small exit. Sizes and endings stated",
+      "figure": "2 businesses",
+      "text": "I founded in India, including a cloud kitchen that Swiggy acquired",
       "href": "#founder",
       "more": "See the founder record"
     }
   ],
   "roles": [
     {
-      "org": "Mayer Fund",
-      "title": "Equity Research Analyst, Industrials & Materials",
-      "dates": "Apr 2025 – May 2026",
-      "label": "student-managed"
-    },
-    {
-      "org": "Robert H. Smith School of Business",
-      "title": "Graduate Teaching Assistant, Corporate Finance and Financial Strategy",
-      "dates": "Jan 2025 – May 2026",
-      "label": "graduate assistantship"
-    },
-    {
       "org": "Omega 3 Superfoods",
-      "title": "MBA Intern",
+      "title": "Strategy & Operations Intern",
       "dates": "Jun 2025 – Aug 2025"
-    },
-    {
-      "org": "Rohini Infratech",
-      "title": "Founder & CEO",
-      "dates": "Nov 2018 – Jul 2024"
     },
     {
       "org": "Finom Foods",
       "title": "Founder",
-      "dates": "Apr 2021 – Feb 2022"
+      "dates": "Nov 2021 – Jun 2024"
+    },
+    {
+      "org": "Amazon Development Centre India",
+      "title": "Quality Specialist, Last Mile Analytics and Quality",
+      "dates": "Aug 2020 – Nov 2021"
+    },
+    {
+      "org": "Rohini Infratech",
+      "title": "Founder & CEO",
+      "dates": "Jul 2018 – Aug 2020"
     },
     {
       "org": "Mitsubishi Elevator India",
@@ -68,7 +61,21 @@
       "school": "University of Maryland, Robert H. Smith School of Business",
       "degree": "MBA",
       "dates": "Aug 2024 – May 2026",
-      "gpa": "3.68"
+      "gpa": "3.68",
+      "activities": [
+        {
+          "org": "Mayer Fund",
+          "title": "Equity Research Analyst, Industrials & Materials",
+          "dates": "Apr 2025 – May 2026",
+          "label": "student-managed"
+        },
+        {
+          "org": "Robert H. Smith School of Business",
+          "title": "Graduate Teaching Assistant, Corporate Finance and Financial Strategy",
+          "dates": "Jan 2025 – May 2026",
+          "label": "graduate assistantship"
+        }
+      ]
     },
     {
       "school": "Anurag University",
@@ -98,18 +105,18 @@
     "sravan-vemireddy"
   ],
   "founderRecord": {
-    "_source": "Stated by the owner on 2026-12-11 and recorded in the positioning notes (section 6).",
+    "_source": "Founder outcomes supplied by Sravan Vemireddy.",
     "rohini": [
       "11 government tenders",
       "about $360K in total",
       "projects from $20K to $100K",
-      "closed the firm in July 2024",
+      "finished every contract",
       "lost money overall"
     ],
     "finom": [
       "about 15 lakh rupees (roughly $20,000)",
       "35 lakh",
-      "ten months after launch",
+      "Swiggy acquired",
       "about 120% after costs",
       "250 to 300 orders a day"
     ]

@@ -94,15 +94,23 @@ test('AT2.8: sector result wording, student-managed label, Materials shown', () 
 });
 
 test('AT5.2, AT5.5: titles, dates, GPA and labels match the facts file', () => {
-  for (const r of facts.roles) {
-    assert.ok(t.includes(r.title), r.title);
-    assert.ok(t.includes(r.dates), r.org + ' dates');
-    assert.ok(t.includes(r.org), r.org);
+  const work = html.split('id="experience"')[1].split('class="rows tools"')[0];
+  const jobs = work.split('<div class="row">').slice(1).map(text);
+  assert.strictEqual(jobs.length, facts.roles.length);
+  for (const [i, role] of facts.roles.entries()) {
+    for (const detail of [role.org, role.title, role.dates]) {
+      assert.ok(jobs[i].includes(detail), role.org + ' — ' + detail);
+    }
   }
   for (const e of facts.education) { assert.ok(t.includes(e.school)); assert.ok(t.includes(e.dates)); }
-  assert.ok(t.includes('GPA 3.68'));
-  assert.ok(/Student-managed fund[^.]*\./.test(t) && t.includes('not full-time employment'));
-  assert.ok(t.includes('Graduate assistantship'));
+  const mba = text(html.split('id="smith-mba"')[1].split('<div class="row">')[0]);
+  const smith = facts.education.find(e => e.degree === 'MBA');
+  assert.ok(mba.includes(smith.school) && mba.includes(smith.dates) && mba.includes('GPA 3.68'));
+  assert.strictEqual(smith.activities.length, 2);
+  for (const a of smith.activities) {
+    for (const detail of [a.org, a.title, a.dates, a.label]) assert.ok(mba.includes(detail), detail);
+  }
+  assert.ok(!/Mayer Fund|Teaching Assistant/i.test(work), 'MBA activities belong under the degree');
   assert.ok(t.includes(facts.availability));
 });
 
@@ -114,4 +122,21 @@ test('AT5.6: founder record states sizes and endings', () => {
   const f = text(html.slice(html.indexOf('id="founder"'), html.indexOf('id="background"')));
   for (const s of [...facts.founderRecord.rohini, ...facts.founderRecord.finom]) assert.ok(f.includes(s), s);
   for (const n of facts.numbers) assert.ok(t.includes(n), 'shared number ' + n);
+});
+
+test('Founder dates agree with the employment timeline and the Amazon role falls between the two', () => {
+  const record = html.split('id="founder"')[1].split('</section>')[0];
+  for (const [id, org, dates] of [
+    ['rohini', 'Rohini Infratech', 'Jul 2018 – Aug 2020'],
+    ['finom', 'Finom Foods', 'Nov 2021 – Jun 2024']
+  ]) {
+    const row = text(record.split('id="' + id + '"')[1].split('<div class="row"')[0]);
+    assert.ok(row.includes(org) && row.includes(dates));
+    assert.strictEqual(facts.roles.find(r => r.org === org).dates, dates);
+  }
+  const i = facts.roles.findIndex(r => r.org === 'Amazon Development Centre India');
+  assert.strictEqual(facts.roles[i].dates, 'Aug 2020 – Nov 2021');
+  assert.strictEqual(facts.roles[i - 1].org, 'Finom Foods');
+  assert.strictEqual(facts.roles[i + 1].org, 'Rohini Infratech');
+  assert.doesNotMatch(t, /nearly (six|6) years|(ten|10) months after launch|closed the firm in July 2024/i);
 });
