@@ -27,8 +27,9 @@ test('AT7.2: each proof point is a link to the section that holds its evidence, 
   }
   // The figures on the proof points appear again in the evidence they point to.
   const skill = text(read('projects/equity-research.html'));
-  assert.ok(skill.includes('78') && skill.includes('19 companies'));
-  assert.ok(t.includes('78 logged live runs') && t.includes('19 companies'));
+  for (const page of [skill, t]) {
+    assert.ok(page.includes('101 logged live runs') && page.includes('22 companies'));
+  }
 });
 
 test('AT7.3: one filled button on the first screen; LinkedIn and email are plain links', () => {

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An AI equity analyst you can audit | Sravan Vemireddy</title>
-<meta name="description" content="Case study: an open-source Claude skill that builds an editable Excel DCF model from SEC filings, tested over 78 logged live runs on 19 companies.">
+<meta name="description" content="An open-source Claude skill that builds editable Excel DCF models from SEC filings. I logged 101 live runs across 22 companies through December 16, 2026.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sravan Vemireddy">
 <meta property="og:title" content="An AI equity analyst you can audit | Sravan Vemireddy">
-<meta property="og:description" content="Case study: an open-source Claude skill that builds an editable Excel DCF model from SEC filings, tested over 78 logged live runs on 19 companies.">
+<meta property="og:description" content="An open-source Claude skill that builds editable Excel DCF models from SEC filings. I logged 101 live runs across 22 companies through December 16, 2026.">
 <meta property="og:url" content="https://svemired-oss.github.io/equity/projects/equity-research.html">
 <meta property="og:image" content="https://svemired-oss.github.io/equity/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
 
 <p class="crumb"><a href="../index.html#work"><span aria-hidden="true">← </span>Home</a></p>
 <section style="padding-top:8px" aria-labelledby="t">
-  <p class="eyebrow">Open-source Claude skill · Version 1.18 · December 2026</p>
+  <p class="eyebrow">Version 1.18 case study · Test record through December 16, 2026</p>
   <h1 id="t">An AI equity analyst you can audit</h1>
   <p class="lede" style="margin-top:12px">A Claude skill that turns a ticker into an editable Excel valuation model for a U.S. non-financial company, using live SEC filings. I designed the method, wrote the rules and ran the tests.</p>
   <div class="actions">
@@ -74,13 +74,13 @@
 
 <section aria-labelledby="s4">
   <h2 id="s4">How it was tested</h2>
-  <p>I treated the model like software under test. Every build is run on claude.ai against live SEC data, twice per ticker in separate chats, and the two values are compared. The target is a gap under 10%. Faults found in a round are fixed at the cause in the next version, and the round is run again.</p>
-  <ul class="facts"><li>78 logged live runs</li><li>19 companies</li><li>18 versions</li></ul>
+  <p>By December 9, 2026, I had completed 78 logged live runs across 19 companies and 18 versions. I then ran 23 more tests with live SEC data to check changes in versions 1.22 through 2.5.2. Those runs added Stryker, Union Pacific and Philip Morris to the sample.</p>
+  <ul class="facts"><li>101 logged live runs</li><li>22 companies</li><li>Through December 16, 2026</li></ul>
 </section>
 
 <section aria-labelledby="s5">
   <h2 id="s5">Results</h2>
-  <p>In the two latest test rounds, 13 of 16 pairs of repeat runs landed within 10% of each other.</p>
+  <p>For versions 1.16 and 1.17, I valued each company twice in separate chats using live SEC data. In these two rounds, 13 of 16 pairs produced valuations within 10% of each other and 12 of 16 gave the same rating. The 23 later runs were separate from this comparison.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Fixes that held between test rounds">
   <table class="stack">
     <thead><tr><th>Company</th><th class="num">Gap before</th><th class="num">Gap after</th><th>What changed</th></tr></thead>

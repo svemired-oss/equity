@@ -13,10 +13,12 @@ test('AT3.2: skill page parts in order', () => {
   order(text(read('projects/equity-research.html')), ['The problem', 'What it builds', 'How it works', 'How it was tested', 'Results', 'Limits', 'Try it Se']);
 });
 
-test('AT3.3: skill page numbers match the repository README and TESTING.md at v1.18', () => {
+test('AT3.3: skill page distinguishes the original v1.18 case study from the cumulative test record', () => {
   const t = text(read('projects/equity-research.html'));
-  // Figures copied from svemired-oss/equity-research at v1.18 (README.md, TESTING.md), read 2026-12-11.
-  for (const s of ['Version 1.18', '78 logged live runs', '19 companies', '18 versions', '13 of 16 pairs', 'about 2,000 live formulas',
+  // Dated milestones and paired rounds from svemired-oss/equity-research/TESTING.md.
+  for (const s of ['Version 1.18', 'December 9, 2026', '78 logged live runs', '19 companies', '18 versions',
+    'December 16, 2026', '101 logged live runs', '22 companies', 'versions 1.16 and 1.17', '13 of 16 pairs',
+    '12 of 16 gave the same rating', 'about 2,000 live formulas',
     '56%', '2.8%', '21.3%', '1.3%', '8.0%', 'DO NOT BUY', '12.4 to 12.6%', '13.28%', '$382.57', '15 to 35 minutes', 'about 15% apart'])
     assert.ok(t.includes(s), s);
 });
