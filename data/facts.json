@@ -1,32 +1,34 @@
 {
   "_note": "Source for portfolio titles and dates. Keep the Mayer Fund and teaching assistantship under the Smith MBA.",
   "name": "Sravan Vemireddy",
-  "header": "Finance analyst who builds with AI. Former founder. MBA, UMD Smith.",
-  "headline": "Finance analyst who builds with AI.",
-  "subline": "Former founder · MBA 2026, University of Maryland Smith",
-  "oneLine": "I priced railway contracts and ran a cloud kitchen before my MBA. Now I build financial models and AI tools that check them against company filings.",
+  "header": "Operations, infrastructure & applied AI. Two-time founder · UMD Smith MBA",
+  "headline": "Operations, infrastructure & applied AI.",
+  "subline": "Two-time founder · UMD Smith MBA",
+  "oneLine": "I’m Sravan, a mechanical engineer. I led railway projects and ran the supply chain for a kitchen I sold to Swiggy. Now I build AI tools for pricing and research.",
   "linkedin": "https://www.linkedin.com/in/sravanvemireddy/",
   "email": "svemired@umd.edu",
-  "resume": "Sravan_Vemireddy_Resume.pdf",
-  "availability": "Open to financial analyst, strategic finance and corporate development roles",
+  "resume": "#resume",
+  "availability": "I’m looking for roles in operations, supply chain, infrastructure delivery, technical program management and applied AI. I’m open to relocating anywhere in the U.S.",
   "proof": [
     {
-      "figure": "3 of 3",
-      "text": "buy pitches funded by a student-managed fund's investment committee",
-      "href": "#calls",
-      "more": "See the four calls"
+      "figure": "11",
+      "text": "Rail contracts won",
+      "href": "#rohini"
     },
     {
-      "figure": "101 logged runs",
-      "text": "of my open-source AI valuation skill across 22 companies",
-      "href": "#work",
-      "more": "See how it is tested"
+      "figure": "250–300",
+      "text": "Daily orders at peak",
+      "href": "#finom"
     },
     {
-      "figure": "2 businesses",
-      "text": "I founded in India, including a cloud kitchen that Swiggy acquired",
-      "href": "#founder",
-      "more": "See the founder record"
+      "figure": "32",
+      "text": "Elevators delivered",
+      "href": "#mitsubishi"
+    },
+    {
+      "figure": "101",
+      "text": "AI model runs",
+      "href": "#builder"
     }
   ],
   "roles": [
@@ -108,8 +110,8 @@
     "_source": "Founder outcomes supplied by Sravan Vemireddy.",
     "rohini": [
       "11 government tenders",
-      "about $360K in total",
-      "projects from $20K to $100K",
+      "~$360K",
+      "projects ranged from $20K to $100K",
       "finished every contract",
       "lost money overall"
     ],
@@ -118,7 +120,7 @@
       "35 lakh",
       "Swiggy acquired",
       "about 120% after costs",
-      "250 to 300 orders a day"
+      "250–300 orders a day"
     ]
   }
 }

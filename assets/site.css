@@ -175,3 +175,8 @@ figure { margin: 18px 0; } figcaption { font-size: 14px; color: var(--muted); ma
 @media print { .site-nav, .actions, .downloads { display: none; } }
 
 .pitch h3 a { display: inline-block; padding: 10px 0; }
+
+/* Shared portfolio footer on the research pages. */
+footer { margin-top: 64px; background: #0b203d; color: #e3edff; }
+footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a, footer a:hover { color: white; }

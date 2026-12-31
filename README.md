@@ -6,10 +6,11 @@ Live at https://svemired-oss.github.io/equity/ . Plain HTML, CSS and JavaScript.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page |
+| `index.html` | Portfolio and printable résumé |
+| `assets/home.css`, `assets/home.js` | Responsive homepage, résumé dialog and pricing example |
 | `pitches/` | One page per stock pitch |
 | `projects/` | The two case studies |
-| `assets/site.css`, `assets/site.js` | The one stylesheet and the one script |
+| `assets/site.css`, `assets/site.js` | Research page styling and shared price logic |
 | `data/facts.json` | Titles, dates and numbers that must match the resume and LinkedIn |
 | `data/pitches.json` | The four pitches: call, entry date and price (the fund's purchase for a buy), target |
 | `data/models.json` | Figures read from the Excel workbooks. Written by a script; do not edit by hand |
@@ -18,7 +19,7 @@ Live at https://svemired-oss.github.io/equity/ . Plain HTML, CSS and JavaScript.
 
 ## Common jobs
 
-**Update the resume.** Replace `Sravan_Vemireddy_Resume.pdf` with the new file, keeping the same name. If its size changed, update the "PDF · 57 KB" size text on `index.html` (two places).
+**Update the resume.** Edit the résumé dialog in `index.html` and check the print layout. The original PDF remains available at its existing path for old links.
 
 **Change a fact** (a title, a date, the GPA). Change it in `data/facts.json` first, then in `index.html`. The tests fail if the two disagree.
 
